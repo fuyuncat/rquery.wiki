@@ -1,4 +1,6 @@
-## The latest version can be downloaded here: [https://github.com/fuyuncat/rquery/releases](https://github.com/fuyuncat/rquery/releases)
+## Easy to download and install
+
+The latest version can be downloaded here: **[https://github.com/fuyuncat/rquery/releases](https://github.com/fuyuncat/rquery/releases)**<br/>
 
 We have compiled rpm packages and executable files for three platforms by default, CentOS7/CentOS8/MacOS. You can use method 1 & 2 to install the rpm package or extract the executable file directly on these platform. And you can also compile the source code (g++ 11 required) on any other platform.
 
