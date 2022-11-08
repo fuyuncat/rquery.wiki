@@ -63,6 +63,7 @@ The following are all query command options available in the current version:<br
 `select` specify the expressions to be returned/displayed. <br/>
 Syntax: `select expression1[, expression2 ...]`<br/>
 Note: If the select command is not provided, the entire line of output will be selected by default, which is equivalent to `select @raw`, where `@raw` is a system variable that refers to the entire record.<br/>
+
 **Example**<br/>
 ```
 $ rq -q "s @1, @7*2" timezone.log
@@ -96,6 +97,7 @@ In this mode, `*` in the pattern string will match one or more characters. For e
 In this mode, the pattern string is a regular pattern expression. For example, `p /(\S+) (\S+) (\S+) \[([^\n]+)\]/`<br/>
 The regular pattern expression can include named group, which can be used as field names in the other query commands. For example, `p /(?P<host>\S+) (\S+) (?P<user>\S+) \[(?P<time>[^\n]+)\]/ | s host, time`<br/>
 More regular expression info can be found at [regular-expressions.info](https://www.regular-expressions.info/refext.html).<br/>
+
 **Example**<br/>
 ```
 $ rq -q "p d/-/ | s @3" "abc-def-ghi"
