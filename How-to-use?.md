@@ -53,6 +53,7 @@ Query commands for rquery are given with the `-q "<query commands>"` or `--query
 Multiple query commands are separated by `|`, and there is no sequence requirement between query commands. For example, select can be before or after filter.<br/>
 But if there are multiple identical commands appearing, the content of the latter command will replace the content of the former.<br/>
 For example: `rq -q "s @1, @2 | s @1" myfile`, will only output @2 content.<br/>
+**Note**: To make sure we can get the accurate result as expected, we will use the first matched row by default to detect the data type of each field (column). We currently support four data types: _string_, _long_, _double_, _date_ . <br/>
 The following are all query command options available in the current version:<br/>
 
 **Quick links**<br/>
@@ -62,6 +63,7 @@ The following are all query command options available in the current version:<br
 - [sort](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#sort-abbr-o)<br/>
 - [unique](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#unique-abbr-u)<br/>
 - [limit](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#limit-abbr-l)<br/>
+- [group](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#group-abbr-g)<br/>
 
 -----------
 
@@ -225,4 +227,21 @@ $ rq -q "s @1, @2 | l 3 |o 2" list.txt
 001     jane
 005     jane
 008     jane
+```
+
+-----------
+
+### group (Abbr. g)
+`group` command will group the result set according to the specified group keys, and the aggregation calculation functions can be applied. <br/>
+Syntax: `group expression1[, expression2 ...]` <br/>
+The available aggregation functions include, `sum`, `count`, `uniquecount`, `average`, `max`, `min`, `grouplist`, please refer to the function section to get more information.<br/>
+**Note**: The aggregation functions can be applied to the filter, but we recommend to use `extrafilter` to filter the aggregation function result. <br/>
+
+**Example**<br/>
+
+```
+$ rq -q "s @2, count(1) | g @2 | f count(1)>1" list.txt
+jane    3
+kwood   3
+pchow   3
 ```
