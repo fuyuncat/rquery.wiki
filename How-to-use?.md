@@ -61,6 +61,7 @@ The following are all query command options available in the current version:<br
 - [filter](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#filter-abbr-f)<br/>
 - [sort](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#sort-abbr-o)<br/>
 - [unique](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#unique-abbr-u)<br/>
+- [limit](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#limit-abbr-l)<br/>
 
 -----------
 
@@ -199,4 +200,29 @@ jane
 kwood
 pchow
 janez
+```
+
+-----------
+
+### limit (Abbr. l)
+`limit` command will limit the number of output result. <br/>
+Syntax: `limit <maximum number> | <bottom sequence number>, <top sequence number>` <br/>
+`limit` accepts only integer numbers. If only one integer number is provided, it will represent the maximum number of the output result. If two integer numbers are provided, the first number represent the sequence number of the starting output result, the second number represent the sequence number of the ending output result. <br/>
+**Note**: If `sort` command is also involved, it will sort the result set first, then limit the output according to the sorted sequence number.<br/>
+
+**Example**<br/>
+
+```
+$ rq -q "s @1, @2 | l 3" list.txt
+001     jane
+002     kwood
+003     pchow
+$ rq -q "s @1, @2 | l 6, 8" list.txt
+006     kwood
+007     pchow
+008     jane
+$ rq -q "s @1, @2 | l 3 |o 2" list.txt
+001     jane
+005     jane
+008     jane
 ```
