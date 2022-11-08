@@ -90,8 +90,8 @@ The quoters specify the quoters (need to be paired) to quote the fields, the del
 Extra flags in the tail can be used to specify more parsing behaviors.<br/>
    - `r` flag indicates the command to treat the repeated delimiters as one delimiter. For example, `p d/-/r` will split "abc--def" to two fields. If `s` is not provided, it will be split to three fields. <br/>
    - `s` flag indicates the command to reserve leading space need if a space is specified as a delimiter, otherwise, the leading space will be trimmed. For example, `p d/ /` will treat " abc" as one field, as the space is trimmed, while `p d/ /s` will treat it as two fields.<br/>
-Note: If `parse` command is not provide, a space as a delimiter will be used by default, which is equivalent to `p d/ /` .<br/>
-Note: As `|` is a special character being used to split the query commands, if a `|` needs to be involved in the pattern string, it needs to be escaped using `\`, for example, `p d/\|/` .<br/>
+**Note**: If `parse` command is not provide, a space as a delimiter will be used by default, which is equivalent to `p d/ /""/r` .<br/>
+**Note**: As `|` is a special character being used to split the query commands, if a `|` needs to be involved in the pattern string, it needs to be escaped using `\`, for example, `p d/\|/` .<br/>
 * Wildcard Mode: `w` flag is specified. <br/>
 In this mode, `*` in the pattern string will match one or more characters. For example, `p w/*-*.*/` will treat "ab-c.txt" as three fields, "ab", "c" and "txt".<br/>
 * Regular Expression Mode: None flag specified. <br/>
