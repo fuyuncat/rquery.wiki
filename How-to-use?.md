@@ -80,10 +80,11 @@ $ rq -q "s @1, @7*2" timezone.log
 
 ### parse (Abbr. p)
 `parse` command indicates how to parse the text content to fields (AKA. Columns). <br/>
-Syntax: `parse [d|w]/<pattern>/[r|s]` <br/>
+Syntax: `parse [d|w]/<pattern>/[<quoters>/][r|s]` <br/>
 d|w flag indicate the parsing mode. RQuery supports three parsing modes.<br/>
 * Delimiter Mode: `d` flag is specified. <br/>
 In this mode, the pattern string is a string to be used to split the fields. For example, `p d/-/` specify `-` as the delimiter, a text line, like "abc-def-ghi" will be split to three fields.<br/>
+The quoters specify the quoters (need to be paired) to quote the fields, the delimiters quoted between the quoters will be ignored. `p d/ /[]/` indicates the fields might be quoted by "[]", after the string line "aaa [12 333 21]", the second field is "[12 333 21]"<br/>
 Extra flags in the tail can be used to specify more parsing behaviors.<br/>
    - `r` flag indicates the command to treat the repeated delimiters as one delimiter. For example, `p d/-/r` will split "abc--def" to two fields. If `s` is not provided, it will be split to three fields. <br/>
    - `s` flag indicates the command to reserve leading space need if a space is specified as a delimiter, otherwise, the leading space will be trimmed. For example, `p d/ /` will treat " abc" as one field, as the space is trimmed, while `p d/ /s` will treat it as two fields.<br/>
