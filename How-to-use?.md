@@ -121,10 +121,12 @@ The supported logical operators include,<br/>
  * `noreglike`: The result of the left expression is not matched to the result of the right expression using regular expression. For example, `'123' noreglike '(ABC|abc)'` returns true. <br/>
  * `in`: The result of the left expression is one of the results of the right expressions quoted by parentheses `()`. For example, `'A' in ('A', 'B', 'C')` returns false. <br/>
  * `noin`: The result of the left expression is not any of the results of the right expressions quoted by `()`. For example, `'A' noin ('1', '2', '3')` returns false. <br/>
+<br/>
 Multiple logical expressions can be joined together to do filtering. The operators to be used to join multiple logical expression include, <br/>
  * `and`: The results of both sides need to be true to get a true result returned, otherwise, it will return false. For example, `1=1 and 'A'='a'` returns false. <br/>
  * `or`: If the result of any sides is true, it will return true, otherwise, it will return false. For example, `1=1 or 'A'='a'` returns true. <br/>
 'and' have a higher priority than `or`, which means if multiple `and` and `or` are involved in an expression, `and` will be compared first. For example, `b'='b' or 1=2 and 'a'='A'` returns true. <br/>
+<br/>
 Parentheses `()` can be used to get the higher priority, from inside to outside. For example, `1=2 and ('a'='A' or 'b'='b')` returns false. <br/>
 
 
