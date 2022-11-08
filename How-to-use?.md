@@ -59,6 +59,8 @@ The following are all query command options available in the current version:<br
 - [parse](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#parse-abbr-p)<br/>
 - [select](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#select-abbr-s)<br/>
 - [filter](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#filter-abbr-f)<br/>
+- [sort](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#sort-abbr-o)<br/>
+- [unique](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#unique-abbr-u)<br/>
 
 -----------
 
