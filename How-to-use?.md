@@ -56,32 +56,9 @@ For example: `rq -q "s @1, @2 | s @1" myfile`, will only output @2 content.<br/>
 The following are all query command options available in the current version:<br/>
 
 **Quick links**<br/>
-- [select](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#select-abbr-s)<br/>
 - [parse](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#parse-abbr-p)<br/>
+- [select](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#select-abbr-s)<br/>
 - [filter](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#filter-abbr-f)<br/>
-
------------
-
-### select (Abbr. s)
-`select` specify the expressions to be returned/displayed. <br/>
-Syntax: `select expression1[, expression2 ...]`<br/>
-
-**Note**: If the select command is not provided, the entire line of output will be selected by default, which is equivalent to `select @raw`, where `@raw` is a system variable that refers to the entire record.<br/>
-
-**Example**<br/>
-```
-$ rq -q "s @1, @7*2" timezone.log
-192.168.1.2     600
-192.168.1.1     600
-192.168.1.3     600
-192.168.1.1     600
-192.168.1.1     600
-192.168.1.1     600
-192.168.1.3     600
-192.168.1.1     600
-192.168.1.2     600
-192.168.1.2     600
-```
 
 -----------
 
@@ -114,6 +91,29 @@ $ rq -q "p w/*-*.*/ | s @3" "ab-c.txt"
 txt
 $ rq -q "p /(?P<host>\S+) (\S+) (?P<user>\S+) \[(?P<time>[^\n]+)\]/ | s host, time" "192.168.1.1 index.htm 200 [2022-11-08 15:18:58] some other stuff"
 192.168.1.1     2022-11-08 15:18:58
+```
+
+-----------
+
+### select (Abbr. s)
+`select` specify the expressions to be returned/displayed. <br/>
+Syntax: `select expression1[, expression2 ...]`<br/>
+
+**Note**: If the select command is not provided, the entire line of output will be selected by default, which is equivalent to `select @raw`, where `@raw` is a system variable that refers to the entire record.<br/>
+
+**Example**<br/>
+```
+$ rq -q "s @1, @7*2" timezone.log
+192.168.1.2     600
+192.168.1.1     600
+192.168.1.3     600
+192.168.1.1     600
+192.168.1.1     600
+192.168.1.1     600
+192.168.1.3     600
+192.168.1.1     600
+192.168.1.2     600
+192.168.1.2     600
 ```
 
 -----------
@@ -157,4 +157,44 @@ $ rq -q "p d/ /\"\"[]/ | s @1, @7 | f @1 like '*127.0.0.1*' and @7=200" access.l
 "127.0.0.1, 23.54.30.79"        200
 ```
 
+-----------
 
+### sort (Abbr. o)
+`sort` command will sort the result set according to the specified sorting key value order. <br/>
+Syntax: `sort expression1|<selection sequence number1> [asc|desc] [, expression2|<selection sequence number2> [asc|desc] ...]` <br/>
+The sorting key can be an expression, or an integer number represent the sequence of a selection part. For example, `o @1+@2` will sort the result set according to the order of result of @1+@2 in each row; `s @1, @2 | o 1` will sort the result set according to the order of @1 (the 1st part of the selections). <br/>
+Keywords `asc` indicates the order is ascent (from the smallest to the largest); `desc` indicates the order is descent (from the largest to the smallest). default is `asc`.<br/>
+If multiple sorting keys specified, it will sort by the 1st key, then the 2nd key and so on. <br/>
+
+**Example**<br/>
+
+```
+$ rq -q "s @1, @2 | o 2" list.txt
+001     jane
+005     jane
+008     jane
+004     janez
+002     kwood
+006     kwood
+009     kwood
+003     pchow
+007     pchow
+010     pchow
+```
+
+-----------
+
+### unique (Abbr. u)
+`unique` command will eliminate the duplicated records to make sure each row in the result set is unique. <br/>
+Syntax: `unique` <br/>
+`unique` does not have any options. <br/>
+
+**Example**<br/>
+
+```
+$ rq -q "s @2 | u" list.txt
+jane
+kwood
+pchow
+janez
+```
