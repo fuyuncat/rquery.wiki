@@ -53,7 +53,7 @@ Query commands for rquery are given with the `-q "<query commands>"` or `--query
 Multiple query commands are separated by `|`, and there is no sequence requirement between query commands. For example, select can be before or after filter.<br/>
 But if there are multiple identical commands appearing, the content of the latter command will replace the content of the former.<br/>
 For example: `rq -q "s @1, @2 | s @1" myfile`, will only output @2 content.<br/>
-**Note**: To make sure we can get the accurate result as expected, we will use the first matched row by default to detect the data type of each field (column). We currently support four data types: _string_, _long_, _double_, _date_ . <br/>
+**Note**: To make sure we can get the accurate result as expected, we will use the first matched row by default to detect the data type of each field (column). We currently support four data types: _string_, _long_, _double_ and _date_ . <br/>
 The following are all query command options available in the current version:<br/>
 
 **Quick links**<br/>
@@ -64,6 +64,7 @@ The following are all query command options available in the current version:<br
 - [unique](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#unique-abbr-u)<br/>
 - [limit](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#limit-abbr-l)<br/>
 - [group](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#group-abbr-g)<br/>
+- [set](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#set-abbr-t)<br/>
 
 -----------
 
@@ -245,3 +246,62 @@ jane    3
 kwood   3
 pchow   3
 ```
+
+-----------
+
+### set (Abbr. t)
+`set` command will set the data type for specified fields (columns). <br/>
+Syntax: `set field1 <data type> [date format] [, field2 <data type> [date format] ...]` <br/>
+We currently support four data types: `string`, `long`, `double` and `date`. The correct data type will help us to get the accurate result. For example, if "11" and "9" are treated as `string`, "11" is less than "9", if they are treated as `long`(integer), 11 is greater than 9.<br/>
+By default, we will use the first matched row to detect the data type of each field (column). Sometimes, the detected result might not be accurate enough, we can set more rows to be used to detect the data type using the option `--detecttyperows`. Alternatively, we can use `set` command to set the data type of the specified field directly. <br/>
+If you set a `date` type, you can also specify the date format. Otherwise, rquery will try to detect the date format. <br/>
+The date format string contains any combination of regular characters and special format specifiers. These format specifiers represent the time in specified format. They all begin with a percentage (%) sign, and are: <br/>
+
+<html>
+<body>
+<!--StartFragment-->
+
+specifier | Replaced by | Example
+-- | -- | --
+%a | Abbreviated weekday name * | Thu
+%A | Full weekday name * | Thursday
+%b | Abbreviated month name * | Aug
+%B | Full month name * | August
+%c | Date and time representation * | Thu Aug 23 14:55:02 2001
+%C | Year divided by 100 and truncated to integer (00-99) | 20
+%d | Day of the month, zero-padded (01-31) | 23
+%D | Short MM/DD/YY date, equivalent to %m/%d/%y | 08/23/01
+%e | Day of the month, space-padded ( 1-31) | 23
+%F | Short YYYY-MM-DD date, equivalent to %Y-%m-%d | 2001-08-23
+%g | Week-based year, last two digits (00-99) | 01
+%G | Week-based year | 2001
+%h | Abbreviated month name * (same as %b) | Aug
+%H | Hour in 24h format (00-23) | 14
+%I | Hour in 12h format (01-12) | 02
+%j | Day of the year (001-366) | 235
+%m | Month as a decimal number (01-12) | 08
+%M | Minute (00-59) | 55
+%n | New-line character ('\n') |  
+%p | AM or PM designation | PM
+%r | 12-hour clock time * | 02:55:02 pm
+%R | 24-hour HH:MM time, equivalent to %H:%M | 14:55
+%S | Second (00-61) | 02
+%t | Horizontal-tab character ('\t') |  
+%T | ISO 8601 time format (HH:MM:SS), equivalent to %H:%M:%S | 14:55:02
+%u | ISO 8601 weekday as number with Monday as 1 (1-7) | 4
+%U | Week number with the first Sunday as the first day of week one (00-53) | 33
+%V | ISO 8601 week number (01-53) | 34
+%w | Weekday as a decimal number with Sunday as 0 (0-6) | 4
+%W | Week number with the first Monday as the first day of week one (00-53) | 34
+%x | Date representation * | 08/23/01
+%X | Time representation * | 14:55:02
+%y | Year, last two digits (00-99) | 01
+%Y | Year | 2001
+%z | ISO 8601 offset from UTC in timezone (1 minute=1, 1 hour=100)If timezone cannot be determined, no characters | +100
+%Z | Timezone name or abbreviation *If timezone cannot be determined, no characters | CDT
+
+
+<br class="Apple-interchange-newline"><!--EndFragment-->
+</body>
+</html>
+
