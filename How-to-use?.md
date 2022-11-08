@@ -72,3 +72,18 @@ $ rq -q "s @1, @7*2" timezone.log
 192.168.1.2     600
 192.168.1.2     600
 ```
+### parse (Abbr. p)
+Syntax: `parse [d|w]/pattern/[r|s]`
+d|w flag indicate the parsing mode. RQuery supports three parsing modes.<br/>
+* Delimiter Mode: d flag is specified. <br/>
+In this mode, the pattern string is a string to be used to split the fields. For example, `p d/-/` specify `-` as the delimiter, a text line, like "abc-def-ghi" will be split to three fields.<br/>
+Extra flags in the tail can be used to specify more parsing behaviors.<br/>
+   - `r` flag indicates the command to treat the repeated delimiters as one delimiter. For example, `p d/-/r` will split "abc--def" to two fields. If `s` is not provided, it will be split to three fields. <br/>
+   - `s` flag indicates the command to reserve leading space need if a space is specified as a delimiter, otherwise, the leading space will be trimmed. For example, `p d/ /` will treat " abc" as one field, as the space is trimmed, while `p d/ /s` will treat it as two fields.<br/>
+Note: If `parse` command is not provide, a space as a delimiter will be used by default, which is equivalent to `p d/ /` .<br/>
+Note: As `|` is a special character being used to split the query commands, if a `|` needs to be involved in the pattern string, it needs to be escaped using `\`, for example, `p d/\|/` .<br/>
+* Wildcard Mode: w flag is specified. <br/>
+In this mode, `*` in the pattern string will match one or more characters, `?` in the pattern string will match one character.. For example, `p w/*-?.*/` will treat "ab-c.txt" as three fields, "ab", "c" and "txt".<br/>
+* Regular Expression Mode: None flag specified. <br/>
+In this mode, the pattern string is a regular pattern expression. For example, `p /(\S+) (\S+) (\S+) \[([^\n]+)\]/`<br/>
+The regular pattern expression can include named group, which can be used as field names in the other query commands. For example, `p /(?P<host>\S+) (\S+) (?P<user>\S+) \[(?P<time>[^\n]+)\]/ | s host, time`<br/>
