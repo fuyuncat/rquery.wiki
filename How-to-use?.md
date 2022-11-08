@@ -131,5 +131,18 @@ Multiple logical expressions can be joined together to do filtering. The operato
 
 Parentheses `()` can be used to get the higher priority, from inside to outside. For example, `1=2 and ('a'='A' or 'b'='b')` returns false. <br/>
 
+**Example**
+```
+$ rq -q "p d/ /\"\"[]/ | s @1, @7 | f @1 like '*127.0.0.1*' and @7=200" access.log
+"127.0.0.1, 184.84.150.166"     200
+"127.0.0.1, 23.32.5.161, 23.55.242.141" 200
+"127.0.0.1, 104.88.70.101"      200
+"127.0.0.1, 23.35.16.141"       200
+"127.0.0.1, 23.44.4.157"        200
+"127.0.0.1, 104.77.173.61"      200
+"127.0.0.1, 23.47.73.52"        200
+"127.0.0.1, 23.32.60.20"        200
+"127.0.0.1, 23.54.30.79"        200
+```
 
 
