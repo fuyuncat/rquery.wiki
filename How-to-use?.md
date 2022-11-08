@@ -55,7 +55,8 @@ But if there are multiple identical commands appearing, the content of the latte
 For example: `rq -q "s @1, @2 | s @1" myfile`, will only output @2 content.<br/>
 The following are all query command options available in the current version:<br/>
 **Quick links**<br/>
-- 
+- [select](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#select-abbr-s)<br/>
+- [parse](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#parse-abbr-p)<br/>
 
 ### select (Abbr. s)
 Syntax: `select expression1[, expression2 ...]`<br/>
