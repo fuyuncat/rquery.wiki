@@ -70,7 +70,7 @@ The following are all query command options available in the current version:<br
 
 ### parse (Abbr. p)
 `parse` command indicates how to parse the text content to fields (AKA. Columns). <br/>
-Syntax: `parse [d|w]/<pattern>/[<quoters>/][r|s]` <br/>
+**Syntax**: `parse [d|w]/<pattern>/[<quoters>/][r|s]` <br/>
 d|w flag indicate the parsing mode. RQuery supports three parsing modes.<br/>
 * Delimiter Mode: `d` flag is specified. <br/>
 In this mode, the pattern string is a string to be used to split the fields. For example, `p d/-/` specify `-` as the delimiter, a text line, like "abc-def-ghi" will be split to three fields.<br/>
@@ -103,7 +103,7 @@ $ rq -q "p /(?P<host>\S+) (\S+) (?P<user>\S+) \[(?P<time>[^\n]+)\]/ | s host, ti
 
 ### select (Abbr. s)
 `select` specify the expressions to be returned/displayed. <br/>
-Syntax: `select expression1[, expression2 ...]`<br/>
+**Syntax**: `select expression1[, expression2 ...]`<br/>
 
 **Note**: If the select command is not provided, the entire line of output will be selected by default, which is equivalent to `select @raw`, where `@raw` is a system variable that refers to the entire record.<br/>
 
@@ -126,7 +126,7 @@ $ rq -q "s @1, @7*2" timezone.log
 
 ### filter (Abbr. f)
 `filter` command will use the provided logical expression(s) to fetch those only matched rows/lines. <br/>
-Syntax: `filter <logical expression(s)>` <br/>
+**Syntax**: `filter <logical expression(s)>` <br/>
 A logical expression will use a logical operator to compare the expressions on both sides. For example, `count > 100`. <br/>
 The supported logical operators include,<br/>
  * `>`: The result of the left expression is larger than the result of the right expression. For example, `8 > 2` returns true. <br/>
@@ -167,7 +167,7 @@ $ rq -q "p d/ /\"\"[]/ | s @1, @7 | f @1 like '*127.0.0.1*' and @7=200" access.l
 
 ### sort (Abbr. o)
 `sort` command will sort the result set according to the specified sorting key value order. <br/>
-Syntax: `sort expression1|<selection sequence number1> [asc|desc] [, expression2|<selection sequence number2> [asc|desc] ...]` <br/>
+**Syntax**: `sort expression1|<selection sequence number1> [asc|desc] [, expression2|<selection sequence number2> [asc|desc] ...]` <br/>
 The sorting key can be an expression, or an integer number represent the sequence of a selection part. For example, `o @1+@2` will sort the result set according to the order of result of @1+@2 in each row; `s @1, @2 | o 1` will sort the result set according to the order of @1 (the 1st part of the selections). <br/>
 Keywords `asc` indicates the order is ascent (from the smallest to the largest); `desc` indicates the order is descent (from the largest to the smallest). default is `asc`.<br/>
 If multiple sorting keys specified, it will sort by the 1st key, then the 2nd key and so on. <br/>
@@ -192,7 +192,7 @@ $ rq -q "s @1, @2 | o 2" list.txt
 
 ### unique (Abbr. u)
 `unique` command will eliminate the duplicated records to make sure each row in the result set is unique. <br/>
-Syntax: `unique` <br/>
+**Syntax**: `unique` <br/>
 `unique` does not have any options. <br/>
 
 **Example**<br/>
@@ -209,7 +209,7 @@ janez
 
 ### limit (Abbr. l)
 `limit` command will limit the number of output result. <br/>
-Syntax: `limit <maximum number> | <bottom sequence number>, <top sequence number>` <br/>
+**Syntax**: `limit <maximum number> | <bottom sequence number>, <top sequence number>` <br/>
 `limit` accepts only integer numbers. If only one integer number is provided, it will represent the maximum number of the output result. If two integer numbers are provided, the first number represent the sequence number of the starting output result, the second number represent the sequence number of the ending output result. <br/>
 **Note**: If `sort` command is also involved, it will sort the result set first, then limit the output according to the sorted sequence number.<br/>
 
@@ -234,7 +234,7 @@ $ rq -q "s @1, @2 | l 3 |o 2" list.txt
 
 ### group (Abbr. g)
 `group` command will group the result set according to the specified group keys, and the aggregation calculation functions can be applied. <br/>
-Syntax: `group expression1[, expression2 ...]` <br/>
+**Syntax**: `group expression1[, expression2 ...]` <br/>
 The available aggregation functions include, `sum`, `count`, `uniquecount`, `average`, `max`, `min`, `grouplist`, please refer to the function section to get more information.<br/>
 **Note**: The aggregation functions can be applied to the filter, but we recommend to use `extrafilter` to filter the aggregation function result. <br/>
 
@@ -251,7 +251,7 @@ pchow   3
 
 ### set (Abbr. t)
 `set` command will set the data type for specified fields (columns). <br/>
-Syntax: `set field1 <data type> [date format] [, field2 <data type> [date format] ...]` <br/>
+**Syntax**: `set field1 <data type> [date format] [, field2 <data type> [date format] ...]` <br/>
 We currently support four data types: `string`, `long`, `double` and `date`. The correct data type will help us to get the accurate result. For example, if "11" and "9" are treated as `string`, "11" is less than "9", if they are treated as `long`(integer), 11 is greater than 9.<br/>
 By default, we will use the first matched row to detect the data type of each field (column). Sometimes, the detected result might not be accurate enough, we can set more rows to be used to detect the data type using the option `--detecttyperows`. Alternatively, we can use `set` command to set the data type of the specified field directly. <br/>
 If you set a `date` type, you can also specify the date format. Otherwise, rquery will try to detect the date format. <br/>
