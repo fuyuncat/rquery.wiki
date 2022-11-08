@@ -1,9 +1,9 @@
-### Index
+## Index
 -----------
 1. [Introduction](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#introduction)
 2. [Execution Mode](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#execution-mode)
 
-### Introduction
+## Introduction
 -----------
 
 RQuery (A.K.A. rq) is a command line based text search tool.
@@ -13,7 +13,7 @@ The following is the detailed function introduction of rquery.
 </p>
 
 -----------
-### Execution Mode
+## Execution Mode
 
 rquery supports two execution modes: command line mode and console mode
 
@@ -47,12 +47,13 @@ File is loaded.
 
 -----------
 
-### query command options
+## query command options
 Query commands for rquery are given with the `-q "<query commands>"` or `--query "<query commands>"` options, which are the only mandatory options in rquery.<br/>
 Multiple query commands are separated by `|`, and there is no sequence requirement between query commands. For example, select can be before or after filter.<br/>
 But if there are multiple identical commands appearing, the content of the latter command will replace the content of the former.<br/>
 For example: `rq -q "s @1, @2 | s @1" myfile`, will only output @2 content.<br/>
 The following are all query command options available in the current version:<br/>
-#### select (Abbr. s)
+
+### select (Abbr. s)
 Syntax: `select expression1[, expression2 ...]`<br/>
 Note: If the select command is not provided, the entire line of output will be selected by default, which is equivalent to `select @raw`, where `@raw` is a system variable that refers to the entire record.<br/>
