@@ -1,6 +1,7 @@
 ### Index
 -----------
-
+1. [Introduction](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#introduction)
+2. [Execution Mode](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#execution-mode)
 
 ### Introduction
 -----------
