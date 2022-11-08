@@ -1,3 +1,5 @@
+### Introduction
+
 RQuery (A.K.A. rq) is a command line based text search tool.
 -----------
 <p>
@@ -6,7 +8,7 @@ The following is the detailed function introduction of rquery.
 </p>
 
 -----------
-## Execution Mode
+### Execution Mode
 
 rquery supports two execution modes: command line mode and console mode
 
