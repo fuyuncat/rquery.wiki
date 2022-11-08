@@ -59,6 +59,7 @@ The following are all query command options available in the current version:<br
 - [parse](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#parse-abbr-p)<br/>
 
 ### select (Abbr. s)
+`select` specify the expressions to be returned/displayed. <br/>
 Syntax: `select expression1[, expression2 ...]`<br/>
 Note: If the select command is not provided, the entire line of output will be selected by default, which is equivalent to `select @raw`, where `@raw` is a system variable that refers to the entire record.<br/>
 **Example**<br/>
@@ -75,8 +76,10 @@ $ rq -q "s @1, @7*2" timezone.log
 192.168.1.2     600
 192.168.1.2     600
 ```
+
 ### parse (Abbr. p)
-Syntax: `parse [d|w]/pattern/[r|s]`
+`parse` command indicates how to parse the text content to fields (AKA. Columns). <br/>
+Syntax: `parse [d|w]/<pattern>/[r|s]` <br/>
 d|w flag indicate the parsing mode. RQuery supports three parsing modes.<br/>
 * Delimiter Mode: `d` flag is specified. <br/>
 In this mode, the pattern string is a string to be used to split the fields. For example, `p d/-/` specify `-` as the delimiter, a text line, like "abc-def-ghi" will be split to three fields.<br/>
@@ -100,4 +103,29 @@ txt
 $ rq -q "p /(?P<host>\S+) (\S+) (?P<user>\S+) \[(?P<time>[^\n]+)\]/ | s host, time" "192.168.1.1 index.htm 200 [2022-11-08 15:18:58] some other stuff"
 192.168.1.1     2022-11-08 15:18:58
 ```
+
+### filter (Abbr. f)
+`filter` command will use the provided logical expression(s) to fetch those only matched rows/lines. <br/>
+Syntax: `filter <logical expression(s)>` <br/>
+A logical expression will use a logical operator to compare the expressions on both sides. For example, `count > 100`. <br/>
+The supported logical operators include,<br/>
+ * `>`: The result of the left expression is larger than the result of the right expression. For example, `8 > 2` returns true. <br/>
+ * `>=`: The result of the left expression is larger than or equal to the result of the right expression. For example, `8 >= 8` returns true. <br/>
+ * `<`: The result of the left expression is less than the result of the right expression. For example, `5 < 10` returns true. <br/>
+ * `<=`: The result of the left expression is less than or equal to the result of the right expression. For example, `10 <= 10` returns true. <br/>
+ * `=`: The result of the left expression is equal to the result of the right expression. For example, `'A' = 'a'` returns false. <br/>
+ * `!=`: The result of the left expression is not equal to the result of the right expression. For example, `'A' != 'a'` returns true. <br/>
+ * `like`: The result of the left expression is matched to the result of the right expression using wildcard characters. Wildcard character `*` matches one or more characters, `?` matches one character. For example, `'Abcdefghi' like 'Abc?ef*'` returns true. <br/>
+ * `nolike`: The result of the left expression is not matched to the result of the right expression using wildcard characters. Wildcard character `*` matches one or more characters, `?` matches one character. For example, `'Abcdefghi' nolike 'aaa?ef*'` returns true. <br/>
+ * `reglike`: The result of the left expression is matched to the result of the right expression using regular expression. For example, `'ABC' reglike '(ABC|abc)'` returns true. <br/>
+ * `noreglike`: The result of the left expression is not matched to the result of the right expression using regular expression. For example, `'123' noreglike '(ABC|abc)'` returns true. <br/>
+ * `in`: The result of the left expression is one of the results of the right expressions quoted by parentheses `()`. For example, `'A' in ('A', 'B', 'C')` returns false. <br/>
+ * `noin`: The result of the left expression is not any of the results of the right expressions quoted by `()`. For example, `'A' noin ('1', '2', '3')` returns false. <br/>
+Multiple logical expressions can be joined together to do filtering. The operators to be used to join multiple logical expression include, <br/>
+ * `and`: The results of both sides need to be true to get a true result returned, otherwise, it will return false. For example, `1=1 and 'A'='a'` returns false. <br/>
+ * `or`: If the result of any sides is true, it will return true, otherwise, it will return false. For example, `1=1 or 'A'='a'` returns true. <br/>
+'and' have a higher priority than `or`, which means if multiple `and` and `or` are involved in an expression, `and` will be compared first. For example, `b'='b' or 1=2 and 'a'='A'` returns true. <br/>
+Parentheses `()` can be used to get the higher priority, from inside to outside. For example, `1=2 and ('a'='A' or 'b'='b')` returns false. <br/>
+
+
 
