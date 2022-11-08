@@ -83,7 +83,17 @@ Extra flags in the tail can be used to specify more parsing behaviors.<br/>
 Note: If `parse` command is not provide, a space as a delimiter will be used by default, which is equivalent to `p d/ /` .<br/>
 Note: As `|` is a special character being used to split the query commands, if a `|` needs to be involved in the pattern string, it needs to be escaped using `\`, for example, `p d/\|/` .<br/>
 * Wildcard Mode: w flag is specified. <br/>
-In this mode, `*` in the pattern string will match one or more characters, `?` in the pattern string will match one character.. For example, `p w/*-?.*/` will treat "ab-c.txt" as three fields, "ab", "c" and "txt".<br/>
+In this mode, `*` in the pattern string will match one or more characters. For example, `p w/*-*.*/` will treat "ab-c.txt" as three fields, "ab", "c" and "txt".<br/>
 * Regular Expression Mode: None flag specified. <br/>
 In this mode, the pattern string is a regular pattern expression. For example, `p /(\S+) (\S+) (\S+) \[([^\n]+)\]/`<br/>
 The regular pattern expression can include named group, which can be used as field names in the other query commands. For example, `p /(?P<host>\S+) (\S+) (?P<user>\S+) \[(?P<time>[^\n]+)\]/ | s host, time`<br/>
+**Example**<br/>
+```
+$ rq -q "p d/-/ | s @3" "abc-def-ghi"
+ghi
+$ rq -q "p w/*-*.*/ | s @3" "ab-c.txt"
+txt
+$ rq -q "p /(?P<host>\S+) (\S+) (?P<user>\S+) \[(?P<time>[^\n]+)\]/ | s host, time" "192.168.1.1 index.htm 200 [2022-11-08 15:18:58] some other stuff"
+192.168.1.1     2022-11-08 15:18:58
+```
+
