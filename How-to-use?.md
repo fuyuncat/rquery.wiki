@@ -60,6 +60,8 @@ The following are all query command options available in the current version:<br
 - [parse](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#parse-abbr-p)<br/>
 - [filter](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#filter-abbr-f)<br/>
 
+-----------
+
 ### select (Abbr. s)
 `select` specify the expressions to be returned/displayed. <br/>
 Syntax: `select expression1[, expression2 ...]`<br/>
@@ -80,6 +82,8 @@ $ rq -q "s @1, @7*2" timezone.log
 192.168.1.2     600
 192.168.1.2     600
 ```
+
+-----------
 
 ### parse (Abbr. p)
 `parse` command indicates how to parse the text content to fields (AKA. Columns). <br/>
@@ -111,6 +115,8 @@ txt
 $ rq -q "p /(?P<host>\S+) (\S+) (?P<user>\S+) \[(?P<time>[^\n]+)\]/ | s host, time" "192.168.1.1 index.htm 200 [2022-11-08 15:18:58] some other stuff"
 192.168.1.1     2022-11-08 15:18:58
 ```
+
+-----------
 
 ### filter (Abbr. f)
 `filter` command will use the provided logical expression(s) to fetch those only matched rows/lines. <br/>
