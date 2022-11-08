@@ -58,7 +58,7 @@ The following are all query command options available in the current version:<br
 ### select (Abbr. s)
 Syntax: `select expression1[, expression2 ...]`<br/>
 Note: If the select command is not provided, the entire line of output will be selected by default, which is equivalent to `select @raw`, where `@raw` is a system variable that refers to the entire record.<br/>
-Example<br/>
+**Example**<br/>
 ```
 $ rq -q "s @1, @7*2" timezone.log
 192.168.1.2     600
