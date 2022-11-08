@@ -87,7 +87,7 @@ In this mode, `*` in the pattern string will match one or more characters. For e
 * Regular Expression Mode: None flag specified. <br/>
 In this mode, the pattern string is a regular pattern expression. For example, `p /(\S+) (\S+) (\S+) \[([^\n]+)\]/`<br/>
 The regular pattern expression can include named group, which can be used as field names in the other query commands. For example, `p /(?P<host>\S+) (\S+) (?P<user>\S+) \[(?P<time>[^\n]+)\]/ | s host, time`<br/>
-More regular expression info can be found at [regular-expressions.info](https://www.regular-expressions.info/refext.html).
+More regular expression info can be found at [regular-expressions.info](https://www.regular-expressions.info/refext.html).<br/>
 **Example**<br/>
 ```
 $ rq -q "p d/-/ | s @3" "abc-def-ghi"
