@@ -2,6 +2,7 @@
 -----------
 1. [Introduction](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#introduction)
 2. [Execution Mode](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#execution-mode)
+3. [Query Command Options](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#quer-command-options)
 
 ## Introduction
 -----------
@@ -47,7 +48,7 @@ File is loaded.
 
 -----------
 
-## query command options
+## Query Command Options
 Query commands for rquery are given with the `-q "<query commands>"` or `--query "<query commands>"` options, which are the only mandatory options in rquery.<br/>
 Multiple query commands are separated by `|`, and there is no sequence requirement between query commands. For example, select can be before or after filter.<br/>
 But if there are multiple identical commands appearing, the content of the latter command will replace the content of the former.<br/>
