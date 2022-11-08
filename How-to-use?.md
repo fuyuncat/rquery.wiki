@@ -54,6 +54,8 @@ Multiple query commands are separated by `|`, and there is no sequence requireme
 But if there are multiple identical commands appearing, the content of the latter command will replace the content of the former.<br/>
 For example: `rq -q "s @1, @2 | s @1" myfile`, will only output @2 content.<br/>
 The following are all query command options available in the current version:<br/>
+**Quick links**<br/>
+- 
 
 ### select (Abbr. s)
 Syntax: `select expression1[, expression2 ...]`<br/>
