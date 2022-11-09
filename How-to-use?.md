@@ -437,11 +437,11 @@ $ cat /tmp/ip_192.168.1.1.log
 RQuery also provide many runtime options to run complex query, make the result more accurate, format output and show more extra information. <br/>
 
 **Quick Links**<br/>
-[--help](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--help--h)
-[--readmode](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--readmode--r)
-[--buffsize](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--buffsize--b)
-[--skip](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--skip--s)
-[--recursive](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--recursive--c)
+[--help](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--help--h)<br/>
+[--readmode](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--readmode--r)<br/>
+[--buffsize](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--buffsize--b)<br/>
+[--skip](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--skip--s)<br/>
+[--recursive](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--recursive--c)<br/>
 
 -----------
 
