@@ -406,3 +406,14 @@ c       0.2     0.0     0.6     0.5
 ```
 
 -----------
+
+### File Output (> or >>)
+File output command can write the result output to specified files.<br/>
+**Syntax**: `>|>> <File Path Expression>` <br/>
+
+-----------
+
+## Runtime Options
+RQuery also provide many runtime options to run complex query, make the result more accurate, format output and show more extra information.
+
+
