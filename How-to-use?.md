@@ -3,6 +3,7 @@
 1. [Introduction](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#introduction)
 2. [Execution Mode](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#execution-mode)
 3. [Query Command Options](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#query-command-options)
+4. [Runtime Options](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#runtime-options)
 
 ## Introduction
 -----------
