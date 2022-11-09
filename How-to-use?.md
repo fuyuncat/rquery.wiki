@@ -438,6 +438,10 @@ RQuery also provide many runtime options to run complex query, make the result m
 
 **Quick Links**<br/>
 [--help](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--help--h)
+[--readmode](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--readmode--r)
+[--buffsize](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--buffsize--b)
+[--skip](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--skip--s)
+[--recursive](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--recursive--c)
 
 -----------
 
