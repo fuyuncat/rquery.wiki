@@ -425,7 +425,10 @@ $ ls /tmp/output*
 -----------
 
 ## Runtime Options
-RQuery also provide many runtime options to run complex query, make the result more accurate, format output and show more extra information.
+RQuery also provide many runtime options to run complex query, make the result more accurate, format output and show more extra information. <br/>
+
+**Quick Links**<br/>
+[--help](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--help--h)
 
 ### --help (-h)
 `help` option will display the usage of rquery.<br/>
