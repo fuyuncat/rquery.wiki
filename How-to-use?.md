@@ -155,6 +155,8 @@ Multiple logical expressions can be joined together to do filtering. The operato
 
 Parentheses `()` can be used to get the higher priority, from inside to outside. For example, `1=2 and ('a'='A' or 'b'='b')` returns false. <br/>
 
+**Note**: You can use a special macro functions `all()` or `any()` to compare a range of field involved expressions to another expression. The `all()` expression will return true only if all expressions expanded from it tested true; The `any()` expression will return true if any one of expressions expanded from it tested true. More information can be found the function chapter.<br/> 
+
 **Example**
 ```
 $ rq -q "p d/ /\"\"[]/ | s @1, @7 | f @1 like '*127.0.0.1*' and @7=200" access.log
@@ -418,9 +420,15 @@ File Path Expression is a string expression. You can refer any available functio
 
 **Example**<br/>
 ```
-$ rq -v "v:'':when(@raw like '2022*',@raw,@v)" -q "s @raw | g @raw | o max(@v) | > '/tmp/output'+max(@v)" samples/Input.txt
-$ ls /tmp/output*
-/tmp/output2022-06-01  /tmp/output2022-07-01  /tmp/output2022-08-01  /tmp/output2022-09-01
+$ rq -q "s @raw | > '/tmp/ip_'+@1+'.log'" timezone.log
+$ ls /tmp/ip_*
+/tmp/ip_192.168.1.1.log  /tmp/ip_192.168.1.2.log  /tmp/ip_192.168.1.3.log
+$ cat /tmp/ip_192.168.1.1.log
+192.168.1.1 - - [22/Jul/2022:01:10:41 +1100] "GET /pv2/5208530/54/images/favicon/favicon.png?v1.02 HTTP/1.1" 200 172 "-" "Slack-ImgProxy (+https://api.slack.com/robots)"
+192.168.1.1 - - [22/Jul/2022:01:10:41 -0800] "GET /pv2/5208530/54/images/favicon/favicon.png?v1.02 HTTP/1.1" 200 172 "-" "Slack-ImgProxy (+https://api.slack.com/robots)"
+192.168.1.1 - - [22/Jul/2022:01:10:41 +0700] "GET /pv2/5208530/54/images/favicon/favicon.png?v1.02 HTTP/1.1" 200 172 "-" "Slack-ImgProxy (+https://api.slack.com/robots)"
+192.168.1.1 - - [22/Jul/2022:01:10:41 +0700] "GET /pv2/5208530/54/images/favicon/favicon.png?v1.02 HTTP/1.1" 200 172 "-" "Slack-ImgProxy (+https://api.slack.com/robots)"
+192.168.1.1 - - [22/Jul/2022:01:10:41 +1000] "GET /pv2/5208530/54/images/favicon/favicon.png?v1.02 HTTP/1.1" 200 172 "-" "Slack-ImgProxy (+https://api.slack.com/robots)"
 ```
 
 -----------
