@@ -65,6 +65,7 @@ The following are all query command options available in the current version:<br
 - [limit](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#limit-abbr-l)<br/>
 - [group](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#group-abbr-g)<br/>
 - [set](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#set-abbr-t)<br/>
+- [tree](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#tree-abbr-h)<br/>
 
 -----------
 
@@ -103,7 +104,7 @@ $ rq -q "p /(?P<host>\S+) (\S+) (?P<user>\S+) \[(?P<time>[^\n]+)\]/ | s host, ti
 
 ### select (Abbr. s)
 `select` specify the expressions to be returned/displayed. <br/>
-**Syntax**: `select expression1[, expression2 ...]`<br/>
+**Syntax**: `select <expression1>[, <expression2> ...]`<br/>
 
 **Note**: If the select command is not provided, the entire line of output will be selected by default, which is equivalent to `select @raw`, where `@raw` is a system variable that refers to the entire record.<br/>
 
@@ -167,7 +168,7 @@ $ rq -q "p d/ /\"\"[]/ | s @1, @7 | f @1 like '*127.0.0.1*' and @7=200" access.l
 
 ### sort (Abbr. o)
 `sort` command will sort the result set according to the specified sorting key value order. <br/>
-**Syntax**: `sort expression1|<selection sequence number1> [asc|desc] [, expression2|<selection sequence number2> [asc|desc] ...]` <br/>
+**Syntax**: `sort <expression1>|<selection sequence number1> [asc|desc] [, <expression2>|<selection sequence number2> [asc|desc] ...]` <br/>
 The sorting key can be an expression, or an integer number represent the sequence of a selection part. For example, `o @1+@2` will sort the result set according to the order of result of @1+@2 in each row; `s @1, @2 | o 1` will sort the result set according to the order of @1 (the 1st part of the selections). <br/>
 Keywords `asc` indicates the order is ascent (from the smallest to the largest); `desc` indicates the order is descent (from the largest to the smallest). default is `asc`.<br/>
 If multiple sorting keys specified, it will sort by the 1st key, then the 2nd key and so on. <br/>
@@ -234,7 +235,7 @@ $ rq -q "s @1, @2 | l 3 |o 2" list.txt
 
 ### group (Abbr. g)
 `group` command will group the result set according to the specified group keys, and the aggregation calculation functions can be applied. <br/>
-**Syntax**: `group expression1[, expression2 ...]` <br/>
+**Syntax**: `group <expression1>[, <expression2> ...]` <br/>
 The available aggregation functions include, `sum`, `count`, `uniquecount`, `average`, `max`, `min`, `grouplist`, please refer to the function section to get more information.<br/>
 **Note**: The aggregation functions can be applied to the filter, but we recommend to use `extrafilter` to filter the aggregation function result. <br/>
 
@@ -251,7 +252,7 @@ pchow   3
 
 ### set (Abbr. t)
 `set` command will set the data type for specified fields (columns). <br/>
-**Syntax**: `set field1 <data type> [date format] [, field2 <data type> [date format] ...]` <br/>
+**Syntax**: `set <field1> <data type> [date format] [, <field2> <data type> [date format] ...]` <br/>
 We currently support four data types: `string`, `long`, `double` and `date`. The correct data type will help us to get the accurate result. For example, if "11" and "9" are treated as `string`, "11" is less than "9", if they are treated as `long`(integer), 11 is greater than 9.<br/>
 By default, we will use the first matched row to detect the data type of each field (column). Sometimes, the detected result might not be accurate enough, we can set more rows to be used to detect the data type using the option `--detecttyperows`. Alternatively, we can use `set` command to set the data type of the specified field directly. <br/>
 If you set a `date` type, you can also specify the date format. Otherwise, rquery will try to detect the date format. <br/>
@@ -322,4 +323,26 @@ $ rq -q "p d/ /\"\"[]/ | t @4 date '[%d/%b/%Y:%H:%M:%S %z]' | s truncdate(@4,360
 [22/Jul/2022:18:00:00 -0700]    6
 [22/Jul/2022:19:00:00 -0700]    1
 [22/Jul/2022:23:00:00 -0700]    6
+```
+
+-----------
+
+### tree (Abbr. h)
+`tree` command will specify the keys to be used for definition of a hierarchical (tree) structure, hence, it can display the hierarchical data and related attributes. <br/>
+**Syntax**: `tree k:<expression1>[,<expression2> ...];p:<expression1>[,<expression2> ...]` <br/>
+The `k` part defines the keys to identify each row, the combination of the expressions should be unique. The `p` part define the keys of the parent node in the tree structure. The number of the expressions in the `k` part should match the number of the expressions in the `p` part. The expressions in both parts will be paired in sequence. For example, `tree k:firstname,lastname;p:pfirstname,plastname` means each row has these four fields at least, "firstname" and "lastname" are the keys of the data, their combination is unique; "pfirstname" and "plastname" are the keys of the parent node. To match `pfirstname=firstname and plastname=lastname`,  rquery can find the parent node.<br/>
+**Note**: In a hierarchical query, you can use a few extra functions: `root()`, `parent()` and `path()`, and a few extra variables: `@nodeid`, `@isleaf` and `@level`. More information can be found in the function chapter and variable chapter. <br/> 
+
+**Example**<br/>
+
+```
+$ rq -n -q "s switch(comparenum(@level,0),1,'+','')+pad('-',@level-1)+@4+'('+@3+')', @isleaf | h k:@1;p:@2 " samples/tree.txt
+/(Root) 0
++Sub1(Branch)   0
++-file1(Leaf)   1
++-file2(Leaf)   1
++-file3(Leaf)   1
++Sub2(Branch)   0
++-file4(Leaf)   1
++-file5(Leaf)   1
 ```
