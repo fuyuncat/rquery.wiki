@@ -66,6 +66,7 @@ The following are all query command options available in the current version:<br
 - [group](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#group-abbr-g)<br/>
 - [set](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#set-abbr-t)<br/>
 - [tree](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#tree-abbr-h)<br/>
+- [meanwhile](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#meanwhile-abbr-m)<br/>
 
 -----------
 
@@ -104,7 +105,7 @@ $ rq -q "p /(?P<host>\S+) (\S+) (?P<user>\S+) \[(?P<time>[^\n]+)\]/ | s host, ti
 
 ### select (Abbr. s)
 `select` specify the expressions to be returned/displayed. <br/>
-**Syntax**: `select <expression1>[, <expression2> ...]`<br/>
+**Syntax**: `select <expression1>[ as <alias1>][, <expression2>[ as <alias2>] ...]`<br/>
 
 **Note**: If the select command is not provided, the entire line of output will be selected by default, which is equivalent to `select @raw`, where `@raw` is a system variable that refers to the entire record.<br/>
 
@@ -346,3 +347,27 @@ $ rq -n -q "s switch(comparenum(@level,0),1,'+','')+pad('-',@level-1)+@4+'('+@3+
 +-file4(Leaf)   1
 +-file5(Leaf)   1
 ```
+
+-----------
+
+### meanwhile (Abbr. m)
+`meanwhile` command will store one or more side work data set when matching data, these side work data set can be used in other query commands, such as `select`, `filter`.  The side work data set will be stored to a two dimension variable `@R`. The first dimension is the sequence number of side work data set, the second dimension is the sequence number of the selected expression of the data set. For example, '@R[1][2]' refer to the second selection of the first side work data set.<br/>
+**Syntax**: `meanwhile <expression1_1>[ as <alias1_1>][,<expression1_2>[ as <alias1_2>] ...][ where <logical expression1>][; <expression2_1>[ as <alias2_1>][,<expression2_2>[ as <alias2_2>] ...][ where <logical expression2>]]` <br/>
+The expressions following the `meanwhile` or `m` keywork define the data to be stored in the side work data set, the optional `where` clause defines a filter to filter the data set. Multiple side work data set are separated by `;`. <br/>
+**Note**: If an alias is defined for a selection part in the `meanwhile` command, the alias can be use as the subscript of the second dimension of the variable `@R`. For example, when `m @1 as abc` is involved in the query command, @r[1][aaa] refers to the first selection of the first side work data set. <br/>
+**Note**: By using meanwhile command, you can join query two or more data sources (files). <br/>
+
+**Example**:
+
+```
+$ rq -q "p d/ /\"\"[]/r |m @1 as aaa, @4 as bbb where @fileid=1 | s @1, @4 | f @fileid=2 and @1 in @r[1][aaa]" tz1.log timezone.log
+192.168.1.2     [22/Jul/2022:01:10:41 -0700]
+192.168.1.1     [22/Jul/2022:01:10:41 +1100]
+192.168.1.1     [22/Jul/2022:01:10:41 -0800]
+192.168.1.1     [22/Jul/2022:01:10:41 +0700]
+192.168.1.1     [22/Jul/2022:01:10:41 +0700]
+192.168.1.1     [22/Jul/2022:01:10:41 +1000]
+192.168.1.2     [22/Jul/2022:01:10:41 -0800]
+192.168.1.2     [22/Jul/2022:01:10:41 -0700]
+```
+
