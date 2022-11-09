@@ -67,6 +67,8 @@ The following are all query command options available in the current version:<br
 - [set](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#set-abbr-t)<br/>
 - [tree](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#tree-abbr-h)<br/>
 - [meanwhile](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#meanwhile-abbr-m)<br/>
+- [extrafilter](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#extrafilter-abbr-e)<br/>
+- [report](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#report-abbr-r)<br/>
 
 -----------
 
@@ -371,3 +373,36 @@ $ rq -q "p d/ /\"\"[]/r |m @1 as aaa, @4 as bbb where @fileid=1 | s @1, @4 | f @
 192.168.1.2     [22/Jul/2022:01:10:41 -0700]
 ```
 
+-----------
+
+### extrafilter (Abbr. m)
+`extrafilter` command will do an extended filter on the result set, and it can further reorganize the selections using `trim` clause. `extrafilter` can not only make the whole query clear to show the exact expected result, it can also filter those unwanted data that the normal `filter` can not do.<br/>
+**Syntax**: `extrafilter <logical expression>[ trim <expression1>[,<expression2> ...]]` <br/>
+**Note**: The field variables @<N> do not represent the original fields any more in the `extrafilter`, instead, they represent the according sequence of the selection part. For example, `s @1*2, @3+10 | e @2 > 10`, `@2` in the `extrafilter` represents the second selection part, `@3+10`. <br/>
+**Note**: Even though rquery supports to filter the aggregation functions, analytic functions and hierarchical query functions and variables in the normal `filter` command. But it might lead to an unexpected result if you don't understand how it works. We strongly suggest to use `extrafilter` to do such filtering.<br/>
+
+**Example**<br/>
+
+```
+$ rq -q "p d/ /\"\"[]/r | s @1, count(1) | g @1 | e @2 > 2" timezone.log
+192.168.1.1     5
+192.168.1.2     3
+```
+
+-----------
+
+### report (Abbr. r)
+`report` command will generate a summary of specified selections at the end of the result set.<br/>
+**Syntax**: `report <selection sequence number1>:<aggregation operation1>[,<selection sequence number2>:<aggregation operation2>]` <br/>
+The supported aggregation operations include, `SUM`, `COUNT`, `AVERAGE`, `MAX` and `MIN`. And they can only be applied those selections whose data type are `double` or `long`.<br/>
+
+**Example**<br/>
+
+```
+$ rq -n -q "p d/\t/ | s foreach(1,%,$) | r 2:sum,3:average,4:count,5:max | l 2,3" samples/matrix.tsv
+b       0.9     0.2     0.4     0.7
+c       0.2     0.0     0.6     0.5
+        1.10    0.10    2.00    0.70
+```
+
+-----------
