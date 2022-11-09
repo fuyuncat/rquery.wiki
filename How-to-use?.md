@@ -69,6 +69,7 @@ The following are all query command options available in the current version:<br
 - [meanwhile](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#meanwhile-abbr-m)<br/>
 - [extrafilter](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#extrafilter-abbr-e)<br/>
 - [report](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#report-abbr-r)<br/>
+- [report](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#file-output--or-)<br/>
 
 -----------
 
@@ -410,6 +411,16 @@ c       0.2     0.0     0.6     0.5
 ### File Output (> or >>)
 File output command can write the result output to specified files.<br/>
 **Syntax**: `>|>> <File Path Expression>` <br/>
+`>` represents that rquery will overwrite the file if it already exists, otherwise it will create a new file.<br/>
+`>>` represents that rquery will append to the file if it already exists, otherwise it will create a new file.<br/>
+File Path Expression is a string expression. You can refer any available functions, variables in the file path expression, so you can separate the result into different files. <br/>
+
+**Example**<br/>
+```
+$ rq -v "v:'':when(@raw like '2022*',@raw,@v)" -q "s @raw | g @raw | o max(@v) | > '/tmp/output'+max(@v)" samples/Input.txt
+$ ls /tmp/output*
+/tmp/output2022-06-01  /tmp/output2022-07-01  /tmp/output2022-08-01  /tmp/output2022-09-01
+```
 
 -----------
 
