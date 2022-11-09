@@ -427,4 +427,22 @@ $ ls /tmp/output*
 ## Runtime Options
 RQuery also provide many runtime options to run complex query, make the result more accurate, format output and show more extra information.
 
+### --help (-h)
+`help` option will display the usage of rquery.<br/>
+**Syntax** --help | -h
+
+**Example**<br/>
+
+```
+[oracle@oem-web-ss rquery]$ rq -h
+
+Program Name: RQuery AKA RQ Version v1.0
+Contact Email: fuyuncat@gmail.com
+Search string block/file/folder using regular/delimiter/wildcard/ expression parttern, and filter/group calculate/sort the matched result. One command can do what grep/xgrep/sort/uniq/awk/wc/sed/cut/tr can do and more.
+
+Usage: rquery [OPTION]... [FILE|FOLDER|VARIABLE]...  -q[uery] "p[arse] [w|d]/<regular expression>/[<quoters>/][r] | m[eanwhile] <expr> .. [where filter] | s[elect] <expr>... | [se]t field datatype,... | f[ilter] <filters> | group <expr>,... | [s]o[rt] <expr>,... | l[imit] n[,topN] | u[nique] " "file, folder or string to be queried"
+...
+```
+
+-----------
 
