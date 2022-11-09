@@ -442,12 +442,13 @@ RQuery also provide many runtime options to run complex query, make the result m
 [--buffsize](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--buffsize--b)<br/>
 [--skip](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--skip--s)<br/>
 [--recursive](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--recursive--c)<br/>
+[--nameline](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--nameline--n)<br/>
 
 -----------
 
 ### --help (-h)
 `help` option will display the usage of rquery.<br/>
-**Syntax**: --help | -h
+**Syntax**: --help|-h
 
 **Example**<br/>
 
@@ -466,7 +467,7 @@ Usage: rquery [OPTION]... [FILE|FOLDER|VARIABLE]...  -q[uery] "p[arse] [w|d]/<re
 
 ### --readmode (-r)
 `readmode` indicates rquery how to read the content from files, it can read either by buffer size or by lines.<br/>
-**Syntax**: --readmode | -r buffer|line <br/>
+**Syntax**: --readmode|-r buffer|line <br/>
 If keyword `buffer` is provided, rquery will read the file content into a fixed-size buffer, the default size is 16384 (Which can be modified by option --buffsize); if keyword `line` is provided, rquery will read the file content line by line. If this option is not provided, the default read mode is buffer, with default buffer size 16384 .<br/>
 **Note**: Generally, `buffer` mode is more efficient than `line` more, especially when reading large files. <br/>
 
@@ -481,7 +482,7 @@ $ rq -r line -q "s count(1)" access.log
 
 ### --buffsize (-b)
 `buffsize` indicates the size of the buffer when the read mode is `buffer`, it only works when the read mode is `buffer`. If this option is not provided, the default value is 16384. <br/>
-**Syntax**: --buffsize | -b <size> <br/>
+**Syntax**: --buffsize|-b <size> <br/>
 
 **Example**<br/>
 
@@ -494,7 +495,7 @@ $ rq -r buffer -b 8192 -q "s count(1)" access.log
 
 ### --skip (-s)
 `skip` indicates how much buffer or how many lines to be skipped before matching the data. When the read mode is `buffer`, it will skip the specified size of content, when the read mode is `line`, it will skip the specified number of lines. If this option is not provided, the default value is 0.<br/>
-**Syntax**: --skip| -s <size | number of lines> <br/>
+**Syntax**: --skip|-s <size | number of lines> <br/>
 **Note**: This option can help you to avoid processing those already processed data previously. For example, you can use it in a scheduled job to monitor an increasing log file. <br/>
 
 **Example**<br/>
@@ -507,8 +508,8 @@ $ rq -r line -s 300 -q "s count(1)" access.log
 -----------
 
 ### --recursive (-c)
-`recursive` indicates rqurey to read the files in the subfolders recursively or not.  If this option is not provided, the default value is `no`<br/>
-**Syntax**: --recursive| -c [y[es]|n[o]] <br/>
+`recursive` indicates rqurey to read the files in the subfolders recursively or not.  If this option is not provided, the default value is `no`.<br/>
+**Syntax**: --recursive|-c [y[es]|n[o]] <br/>
 `yes` or `y` indicates to read the files recursively, `no` or `n` indicates to read the files under the root folder only. If no keyword is provided, the default value is `yes`. <br/>
 
 **Example**<br/>
@@ -521,6 +522,28 @@ logs/n1.log     10
 logs/nswh_small.log     10
 logs/result.lst 702
 logs/sublogs/timezone.log       10
+```
+
+-----------
+
+### --nameline (-n)
+`nameline` indicates whether to use the data of the first line as field (column) name.  If this option is not provided, the default value is `no`.<br/>
+**Syntax**: --nameline|-c [y[es]|n[o]] <br/>
+`yes` or `y` indicates to use the data of the first line as field (column) name, `no` or `n` indicates not to use the data of the first line as field (column) name. If no keyword is provided, the default value is `yes`. <br/>
+**Note**: Some files ( like .csv files) usually use the first line to store the column name. This option allows you to use them directly. If the option is specified, the first line is no long a part of data set. <br/>
+
+**Example**<br/>
+
+```
+$ cat samples/csvnum.csv
+h1 h2 h3
+a  4d  1
+b  5e  2
+c  6f  3
+$ rq -n -q "s h1" samples/csvnum.csv
+a
+b
+c
 ```
 
 -----------
