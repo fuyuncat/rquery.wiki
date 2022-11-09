@@ -424,11 +424,11 @@ $ rq -q "s @raw | > '/tmp/ip_'+@1+'.log'" timezone.log
 $ ls /tmp/ip_*
 /tmp/ip_192.168.1.1.log  /tmp/ip_192.168.1.2.log  /tmp/ip_192.168.1.3.log
 $ cat /tmp/ip_192.168.1.1.log
-192.168.1.1 - - [22/Jul/2022:01:10:41 +1100] "GET /pv2/5208530/54/images/favicon/favicon.png?v1.02 HTTP/1.1" 200 172 "-" "Slack-ImgProxy (+https://api.slack.com/robots)"
-192.168.1.1 - - [22/Jul/2022:01:10:41 -0800] "GET /pv2/5208530/54/images/favicon/favicon.png?v1.02 HTTP/1.1" 200 172 "-" "Slack-ImgProxy (+https://api.slack.com/robots)"
-192.168.1.1 - - [22/Jul/2022:01:10:41 +0700] "GET /pv2/5208530/54/images/favicon/favicon.png?v1.02 HTTP/1.1" 200 172 "-" "Slack-ImgProxy (+https://api.slack.com/robots)"
-192.168.1.1 - - [22/Jul/2022:01:10:41 +0700] "GET /pv2/5208530/54/images/favicon/favicon.png?v1.02 HTTP/1.1" 200 172 "-" "Slack-ImgProxy (+https://api.slack.com/robots)"
-192.168.1.1 - - [22/Jul/2022:01:10:41 +1000] "GET /pv2/5208530/54/images/favicon/favicon.png?v1.02 HTTP/1.1" 200 172 "-" "Slack-ImgProxy (+https://api.slack.com/robots)"
+192.168.1.1 - - [22/Jul/2022:01:10:41 +1100] "GET /images/favicon/favicon.png HTTP/1.1" 200 172 "-" "Slack-ImgProxy (+https://api.slack.com/robots)"
+192.168.1.1 - - [22/Jul/2022:01:10:41 -0800] "GET /images/favicon/favicon.png HTTP/1.1" 200 172 "-" "Slack-ImgProxy (+https://api.slack.com/robots)"
+192.168.1.1 - - [22/Jul/2022:01:10:41 +0700] "GET /images/favicon/favicon.png HTTP/1.1" 200 172 "-" "Slack-ImgProxy (+https://api.slack.com/robots)"
+192.168.1.1 - - [22/Jul/2022:01:10:41 +0700] "GET /images/favicon/favicon.png HTTP/1.1" 200 172 "-" "Slack-ImgProxy (+https://api.slack.com/robots)"
+192.168.1.1 - - [22/Jul/2022:01:10:41 +1000] "GET /images/favicon/favicon.png HTTP/1.1" 200 172 "-" "Slack-ImgProxy (+https://api.slack.com/robots)"
 ```
 
 -----------
@@ -443,6 +443,7 @@ RQuery also provide many runtime options to run complex query, make the result m
 [--skip](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--skip--s)<br/>
 [--recursive](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--recursive--c)<br/>
 [--nameline](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--nameline--n)<br/>
+[--progress](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--progress--p)<br/>
 
 -----------
 
@@ -546,5 +547,19 @@ b
 c
 ```
 
+-----------
+
+### --progress (-p)
+`progress` indicates show the processing progress or not.  If this option is not provided, the default value is `off`.<br/>
+**Syntax**: --progress|-c [on|off] <br/>
+`on` indicates to show the processing progress, `off` indicates not to show the processing progress. If no keyword is provided, the default value is `on`. <br/>
+**Note**: It might take a while to process large files. Turning this option on allows you see the processing progress, it will show the percent of processed data and how long it took. Hence, you can estimate how much time remain to complete the whole task. <br/>
+
+**Example**<br/>
+
+```
+$ rq -p -q "s count(1)" samples/athletes.csv
+'samples/athletes.csv': 245745 bytes(29.18%) read in 2.082000 seconds.
+...
 -----------
 
