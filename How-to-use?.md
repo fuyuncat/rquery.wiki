@@ -87,7 +87,7 @@ The following are all query command options available in the current version:<br
 - [meanwhile](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#meanwhile-abbr-m)<br/>
 - [extrafilter](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#extrafilter-abbr-e)<br/>
 - [report](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#report-abbr-r)<br/>
-- [report](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#file-output--or-)<br/>
+- [file output](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#file-output--or-)<br/>
 
 -----------
 
