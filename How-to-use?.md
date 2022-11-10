@@ -398,7 +398,7 @@ $ rq -q "p d/ /\"\"[]/r |m @1 as aaa, @4 as bbb where @fileid=1 | s @1, @4 | f @
 
 -----------
 
-### extrafilter (Abbr. m)
+### extrafilter (Abbr. e)
 `extrafilter` command will do an extended filter on the result set, and it can further reorganize the selections using `trim` clause. `extrafilter` can not only make the whole query clear to show the exact expected result, it can also filter those unwanted data that the normal `filter` can not do.<br/>
 **Syntax**: `extrafilter <logical expression>[ trim <expression1>[,<expression2> ...]]` <br/>
 **Note**: The field variables @<N> do not represent the original fields any more in the `extrafilter`, instead, they represent the according sequence of the selection part. For example, `s @1*2, @3+10 | e @2 > 10`, `@2` in the `extrafilter` represents the second selection part, `@3+10`. <br/>
@@ -747,6 +747,13 @@ You can use variables to make a simple command to complete a complex task. There
 **Quick Links**<br/>
 * [System Variables](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#system-variables)
    - [@raw](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#raw)
+   - [@field<N>](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#fieldn)
+   - [@file](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#file)
+   - [@fileid](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#fileid)
+   - [@line](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#line)
+   - [@fileline](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#fileline)
+   - [@row](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#row)
+
 -----------
 
 ### System Variables
@@ -756,9 +763,9 @@ The system variables are those pre-defined or automatically generated variables,
 
 #### @raw
 `@raw` is the raw line of current row. <br/>
-**Note**: `@raw` will keep everything in the line unchanged, including the leading/tailing space, special characters.
+**Note**: `@raw` will keep everything in the line unchanged, including the leading/tailing space, special characters. <br/>
 
-**Example**
+**Example**<br/>
 
 ```
 $ rq -q "s @raw" rand.txt
@@ -768,6 +775,38 @@ b 1.3
 b 1221
 a 1
 c sf
+```
+
+-----------
+
+#### @field<N>
+`@field<N>` or `@<n>` represents the fields of the matched line, <N> is the field sequence number. For example `@1` or `@field1` represents the first field. <br/>
+**Note**: In the `extrafilter`, `@field<n>` represents the selected fields instead of the original fields in the matched rows.<br/>
+
+**Example**<br/>
+
+```
+$ rq -q "s @1" rand.txt
+a
+a
+b
+b
+a
+c
+```
+
+-----------
+
+#### @file
+`@file` is the name of the current being processed file. <br/>
+**Note**: `@file` will be empty if the being processed content is a text block instead of a file.<br/>
+
+**Example**<br/>
+
+```
+$ rq -q "s @file, count(1) | g @file" rand.txt numbers.csv
+numbers.csv     14
+rand.txt        6
 ```
 
 -----------
