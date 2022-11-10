@@ -4,6 +4,8 @@
 2. [Execution Mode](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#execution-mode)
 3. [Query Command Options](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#query-command-options)
 4. [Runtime Options](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#runtime-options)
+5. [Variables](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#variables)
+6. [Functions](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#functions)
 
 ## Introduction
 -----------
@@ -736,4 +738,37 @@ Eight   1.0185579797423812e-312
 ```
 
 -----------
+
+## Variables
+You can use variables to make a simple command to complete a complex task. There are two categories of variables in rquery: **System Variables** and **User Defined Variables**.<br/>
+* The **System Variables** allow you to get some properties easily, for example, the name of the file currently being processed, the line number of current row.<br/>
+* The **User Defined Variables** makes your query more flexible, it can helps you complete a complex query with a few simple query commands.<br/>
+
+**Quick Links**<br/>
+
+-----------
+
+### System Variables
+The system variables are those pre-defined or automatically generated variables, you can use most of them in any expressions. A few of them might be restricted to be used under specific conditions.
+
+-----------
+
+#### @raw
+`@raw` is the raw line of current row. <br/>
+**Note**: `@raw` will keep everything in the line unchanged, including the leading/tailing space, special characters.
+
+**Example**
+
+```
+$ rq -q "s @raw" rand.txt
+a qwq
+a 1213
+b 1.3
+b 1221
+a 1
+c sf
+```
+
+-----------
+
 
