@@ -612,10 +612,10 @@ Eight   STRING
 
 ### --variable (-v)
 `variable` defines user defined variables to be used in rquery. The variable name can not be any one of the system variables (Please refer to the variable chapter). The user defined variable can be either a static variable (the value cannot be changed), a dynamic variable (the value can be changed by calculate the defined expression on each matched row), or an array variable whose data stored in the side work data set variable @R. <br/>
-**Syntax**: `--variable|-v <name1>:<value1>[;<name2>:<value2>..]|<name1>:<initial value1>:<expression1>[;<name2>:<initial value2>:<expression2>...]|r:<expression1>[:<filter>][;r:<expression2>...]` <br/>
+**Syntax**: `--variable|-v <name1>:<value1>[;<name2>:<value2>..]|<name1>:<initial value1>:<expression1>[:g][;<name2>:<initial value2>:<expression2>[:g]...]|r:<expression1>[:<filter>][;r:<expression2>...]` <br/>
 **Note**: rquery supports three types of user defined variable: static variable, dynamic variable and array variable.<br/>
 * If the variable is defined as `<name1>:<value1>`, it is a static variable. `<name1>` is the variable name, it will be referred as @name1 in rquery, for example, _@var_; `<value1>` is the value of the variable. The data type will be automatically detected.<br/>
-* If the variable is defined as `<name1>:<initial value1>:<expression1>`, it is a dynamic variable. `<name1>` is the variable name; `<initial value1>` is the initial value of the variable. The `<expression1>` defines how the variable be set on each matched row.<br/>
+* If the variable is defined as `<name1>:<initial value1>:<expression1>`, it is a dynamic variable. `<name1>` is the variable name; `<initial value1>` is the initial value of the variable. The `<expression1>` defines how the variable be set on each matched row. An optional `g` flag indicates whether the variable is a global variable. If the variable is set as a global variable, the data will not be reset after one file is completed when processing multiple files. The variable is a local variable by default.<br/>
 * If the variable is defined as `r:<expression1>[:<filter>]`, it is an array variable. The array will be stored as the first side word data set in the variable `@R`. The calculated result of the `expression` on each matched row will be appended to the array. Multiple array variables can be defined in sequence. The `filter` is optional, if multiple array variables have a filter defined, only the first one takes effect.<br/>
 
 **Note**: These three types of variables can be mixed defined. If multiple variables, they will be initialized and dynamically calculated according to their definition order, and all variables can be referred (with prefix `@`) in the dynamic variable expressions and array variable expressions. For example, in the variable definition, `-v "va:1;vb:0:@va+@1;r:@2/2:@3>@b;r@3-@b"`, `@va` is a static variable, whose value is `1`; `@vb` is a dynamic variable, whose value will be the result of `@va+@1`; and there are two array variables, if the matched row fulfills the condtion `@3>@b`, the results of the expressions `@2/2` and `@3-@b` will be appended to the arrays. <br/>
@@ -747,7 +747,7 @@ You can use variables to make a simple command to complete a complex task. There
 **Quick Links**<br/>
 * [System Variables](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#system-variables)
    - [@raw](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#raw)
-   - [@field<N>](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#fieldn)
+   - [@field\<N\>](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#fieldn)
    - [@file](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#file)
    - [@fileid](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#fileid)
    - [@line](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#line)
@@ -807,6 +807,62 @@ c
 $ rq -q "s @file, count(1) | g @file" rand.txt numbers.csv
 numbers.csv     14
 rand.txt        6
+```
+
+-----------
+
+#### @fileid
+`@fileid` is the id of the current being processed file, it's a automatically generated sequence number, starting from 1. It's convenient to use `@fileid` to identify the content of the files. For example, you can separate the content of each file to be stored in different `@R` data set by `@fileid` when using `meanwhile` command. <br/>
+
+**Example**<br/>
+
+```
+$ rq -q "s @file, @fileid, count(1) | g @file" rand.txt numbers.csv
+numbers.csv     2       14
+rand.txt        1       6
+```
+
+-----------
+
+#### @line
+`@line` is the id of the current being processed line, it's a automatically generated sequence number, starting from 1. <br/>
+**Note**: If it is querying on multiple files, the `@line` number will continue increase across the files. If you want to get a new starting line number for each file, you can use `@fileline` variable.<br/> 
+
+**Example**<br/>
+
+```
+$ rq -q "s @line, @raw | f @line<=3" rand.txt
+1       a qwq
+2       a 1213
+3       b 1.3
+```
+
+-----------
+
+#### @fileline
+`@fileline` is the id of the current being processed line of current file, it's a automatically generated sequence number, starting from 1. <br/>
+**Note**: If it is querying on multiple files, the `@fileline` is always starting from 1 for each file.<br/> 
+
+**Example**<br/>
+
+```
+$ rq -q "s @file, @raw | f @fileline=1" rand.txt numbers.csv
+rand.txt        a qwq
+numbers.csv     220802,2249,3
+```
+
+-----------
+
+#### @row
+`@row` is a automatically generated sequence number of the output lines, starting from 1. <br/>
+**Note**: Since the `@row` number will be generated after the matched row has been filtered, we don't recommend to use `@row` in the `filter`, instead, you can use `extrafilter` to filter `@raw`. If you want to page the output, you can use `limit` command.<br/> 
+
+**Example**<br/>
+
+```
+$ rq -q "s @row, @line, @raw | f @1='b'" rand.txt
+1       3       b 1.3
+2       4       b 1221
 ```
 
 -----------
