@@ -462,6 +462,7 @@ RQuery also provide many runtime options to run complex query, make the result m
 [--nameline](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--nameline--n)<br/>
 [--progress](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--progress--p)<br/>
 [--detecttyperows](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--detecttyperows--d)<br/>
+[--variable](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--variable--v)<br/>
 
 -----------
 
@@ -599,6 +600,35 @@ $ rq -d 3 -q "s @1, datatype(@1)" samples/datatypes.txt -m error
 8       LONG
 8.8     DOUBLE
 Eight   STRING
+```
+
+-----------
+
+### --variable (-v)
+`variable` defines user defined variables to be used in rquery. The variable name can not be any one of the system variables (Please refer to the variable chapter). The user defined variable can be either a static variable (the value cannot be changed), a dynamic variable (the value can be changed by calculate the defined expression on each matched row), or an array variable whose data stored in the side work data set variable @R. <br/>
+**Syntax**: --variable|-v <name1>:<value1>[;<name2>:<value2>..]|<name1>:<initial value1>:<expression1>[;<name2>:<initial value2>:<expression2>...]|r:<expression1>[:<filter>][;r:<expression2>...] <br/>
+**Note**: rquery supports three types of user defined variable: static variable, dynamic variable and array variable.<br/>
+* If the variable is defined as `<name1>:<value1>`, it is a static variable. `<name1>` is the variable name, it will be referred as @name1 in rquery, for example, @var; '<value1>' is the value of the variable. The data type will be automatically detected.<br/>
+* If the variable is defined as `<name1>:<initial value1>:<expression1>`, it is a dynamic variable. `<name1>` is the variable name; '<initial value1>' is the initial value of the variable. The `<expression1>` defines how the variable be set on each matched row.<br/>
+* If the variable is defined as `r:<expression1>[:<filter>]`, it is an array variable. The array will be stored as the first side word data set in the variable @R. Multiple array variables can be defined in sequence. The `filter` is optional, if multiple array variables have a filter defined, only the first takes effect.<br/>
+
+**Note**: These three types of variables can be mixed defined. If multiple variables, they will be initialized and dynamically calculated according to their definition order, and all variables can be referred (with prefix `@`) in the dynamic variable expressions and array variable expressions. For example, in the variable definition, `-v "va:1;vb:0:@va+@1;r:@2/2:@3>@b;r@3-@b"`, `@va` is a static variable, whose value is `1`; `@vb` is a dynamic variable, whose value will be the result of `@va+@1`; and there are two array variables, if the matched row fulfills the condtion `@3>@b`, the results of the expressions `@2/2` and `@3-@b` will be appended to the arrays. <br/>
+**Note**: The dynamic variable and array variable will be assigned new value (or new member) after a row is matched, before test the filter condition, thus the latest value can be used for filtering.<br/>
+**Note**: More details and examples of user defined variable, please refer to the variable chapter.<br/>
+
+**Example**<br/>
+```
+$ rq -v "v:1:@v*2;r:@1;r:@v" -q "s @raw,@r[1][2] | f @1=@r[1][1]" samples/dupids.txt -m error
+1231    2
+1231    2
+11      8
+23      16
+11      8
+255     64
+21      128
+121     256
+21      128
+1232    1024
 ```
 
 -----------
