@@ -465,6 +465,8 @@ RQuery also provide many runtime options to run complex query, make the result m
 [--variable](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--variable--v)<br/>
 [--outputformat](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--outputformat--o)<br/>
 [--delimiter](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--delimiter--i)<br/>
+[--fieldheader](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--fieldheader--f)<br/>
+[--msglevel](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--msglevel--m)<br/>
 
 -----------
 
@@ -598,7 +600,7 @@ $ rq -q "s @1, datatype(@1)" samples/datatypes.txt
 8       LONG
 8.8     LONG
 Eight   LONG
-$ rq -d 3 -q "s @1, datatype(@1)" samples/datatypes.txt -m error
+$ rq -d 3 -q "s @1, datatype(@1)" samples/datatypes.txt
 8       LONG
 8.8     DOUBLE
 Eight   STRING
@@ -691,6 +693,46 @@ b+++++1.3
 b+++++1221
 a+++++1
 c+++++sf
+```
+
+-----------
+
+### --fieldheader (-f)
+`fieldheader` indicates whether to please the selected field names. If this option is not provided, the default value is a `no`.<br/>
+**Syntax**: `--fieldheader|-f [on|off]` <br/>
+`on` indicates to display the field names, `off` indicates not to display the field names. If no keyword is provided, the default value is `on`. <br/>
+**Note**: Once the 'fieldheader' option set to on, a summary report will also be displayed at the of the output.<br/>
+
+**Example**<br/>
+```
+$ rq -f -q "s @1 as id, @2 as value" rand.txt
+ID      VALUE
+--      -----
+a       qwq
+a       1213
+b       1.3
+b       1221
+a       1
+c       sf
+Pattern matched 6 line(s).
+Selected 6 row(s).
+```
+
+-----------
+
+### --msglevel (-m)
+`msglevel` indicates what logging messages should be displayed, the available levels include, `INFO`, `WARNING`, `ERROR` and `FATAL`. If this option is not provided, the default message level is a `FATAL`.<br/>
+**Syntax**: `--msglevel|-m <message level>` <br/>
+The message can help you to identify the root cause of a problem. For example, you might have a syntax error in the commands, or the data is not passed as you expected.<br/>
+**Note**: Once the a message level is set, the messages with higher priority will also be displayed. For example, if the message level is set to `ERROR`, then all `ERROR` and `FATAL` messages will be displayed.<br/>
+
+**Example**<br/>
+```
+$ rq -q "s @1, @1+1" samples/datatypes.txt -m error
+ERROR:Invalid DOUBLE data detected!
+8       9
+8.8     9.8000000000000007
+Eight   1.0185579797423812e-312
 ```
 
 -----------
