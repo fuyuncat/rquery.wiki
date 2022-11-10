@@ -779,7 +779,7 @@ c sf
 
 -----------
 
-#### @field<N>
+#### @field\<N\>
 `@field<N>` or `@<n>` represents the fields of the matched line, <N> is the field sequence number. For example `@1` or `@field1` represents the first field. <br/>
 **Note**: In the `extrafilter`, `@field<n>` represents the selected fields instead of the original fields in the matched rows.<br/>
 
