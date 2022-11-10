@@ -468,7 +468,7 @@ RQuery also provide many runtime options to run complex query, make the result m
 
 ### --help (-h)
 `help` option will display the usage of rquery.<br/>
-**Syntax**: --help|-h
+**Syntax**: `--help|-h`<br/>
 
 **Example**<br/>
 
@@ -502,7 +502,7 @@ $ rq -r line -q "s count(1)" access.log
 
 ### --buffsize (-b)
 `buffsize` indicates the size of the buffer when the read mode is `buffer`, it only works when the read mode is `buffer`. If this option is not provided, the default value is 16384. <br/>
-**Syntax**: --buffsize|-b <size> <br/>
+**Syntax**: `--buffsize|-b <size>` <br/>
 
 **Example**<br/>
 
@@ -515,7 +515,7 @@ $ rq -r buffer -b 8192 -q "s count(1)" access.log
 
 ### --skip (-s)
 `skip` indicates how much buffer or how many lines to be skipped before matching the data. When the read mode is `buffer`, it will skip the specified size of content, when the read mode is `line`, it will skip the specified number of lines. If this option is not provided, the default value is 0.<br/>
-**Syntax**: --skip|-s <size | number of lines> <br/>
+**Syntax**: `--skip|-s <size | number of lines>` <br/>
 **Note**: This option can help you to avoid processing those already processed data previously. For example, you can use it in a scheduled job to monitor an increasing log file. <br/>
 
 **Example**<br/>
@@ -529,7 +529,7 @@ $ rq -r line -s 300 -q "s count(1)" access.log
 
 ### --recursive (-c)
 `recursive` indicates rqurey to read the files in the subfolders recursively or not.  If this option is not provided, the default value is `no`.<br/>
-**Syntax**: --recursive|-c [y[es]|n[o]] <br/>
+**Syntax**: `--recursive|-c [y[es]|n[o]]` <br/>
 `yes` or `y` indicates to read the files recursively, `no` or `n` indicates to read the files under the root folder only. If no keyword is provided, the default value is `yes`. <br/>
 
 **Example**<br/>
@@ -548,7 +548,7 @@ logs/sublogs/timezone.log       10
 
 ### --nameline (-n)
 `nameline` indicates whether to use the data of the first line as field (column) name.  If this option is not provided, the default value is `no`.<br/>
-**Syntax**: --nameline|-c [y[es]|n[o]] <br/>
+**Syntax**: `--nameline|-c [y[es]|n[o]]` <br/>
 `yes` or `y` indicates to use the data of the first line as field (column) name, `no` or `n` indicates not to use the data of the first line as field (column) name. If no keyword is provided, the default value is `yes`. <br/>
 **Note**: Some files ( like .csv files) usually use the first line to store the column name. This option allows you to use them directly. If the option is specified, the first line is no long a part of data set. <br/>
 
@@ -570,7 +570,7 @@ c
 
 ### --progress (-p)
 `progress` indicates show the processing progress or not.  If this option is not provided, the default value is `off`.<br/>
-**Syntax**: --progress|-c [on|off] <br/>
+**Syntax**: `--progress|-c [on|off]` <br/>
 `on` indicates to show the processing progress, `off` indicates not to show the processing progress. If no keyword is provided, the default value is `on`. <br/>
 **Note**: It might take a while to process large files. Turning this option on allows you see the processing progress, it will show the percent of processed data and how long it took. Hence, you can estimate how much time remain to complete the whole task. <br/>
 
@@ -586,7 +586,7 @@ $ rq -p -q "s count(1)" samples/athletes.csv
 
 ### --detecttyperows (-d)
 `detecttyperows` indicates how many rows will be used for detecting data type. If this option is not provided, the default value is 1.<br/>
-**Syntax**: --detecttyperows|-d <Row Number> <br/>
+**Syntax**: `--detecttyperows|-d <Row Number>` <br/>
 **Note**: More rows to be used to detect the data type, the result will be more accurate. <br/>
 **Note**: If the size of the field number is variable, each time the field number changed, it will trigger to detect the data types again. <br/>
 
@@ -606,7 +606,7 @@ Eight   STRING
 
 ### --variable (-v)
 `variable` defines user defined variables to be used in rquery. The variable name can not be any one of the system variables (Please refer to the variable chapter). The user defined variable can be either a static variable (the value cannot be changed), a dynamic variable (the value can be changed by calculate the defined expression on each matched row), or an array variable whose data stored in the side work data set variable @R. <br/>
-**Syntax**: --variable|-v <name1>:<value1>[;<name2>:<value2>..]|<name1>:<initial value1>:<expression1>[;<name2>:<initial value2>:<expression2>...]|r:<expression1>[:<filter>][;r:<expression2>...] <br/>
+**Syntax**: `--variable|-v <name1>:<value1>[;<name2>:<value2>..]|<name1>:<initial value1>:<expression1>[;<name2>:<initial value2>:<expression2>...]|r:<expression1>[:<filter>][;r:<expression2>...]` <br/>
 **Note**: rquery supports three types of user defined variable: static variable, dynamic variable and array variable.<br/>
 * If the variable is defined as `<name1>:<value1>`, it is a static variable. `<name1>` is the variable name, it will be referred as @name1 in rquery, for example, @var; '<value1>' is the value of the variable. The data type will be automatically detected.<br/>
 * If the variable is defined as `<name1>:<initial value1>:<expression1>`, it is a dynamic variable. `<name1>` is the variable name; '<initial value1>' is the initial value of the variable. The `<expression1>` defines how the variable be set on each matched row.<br/>
