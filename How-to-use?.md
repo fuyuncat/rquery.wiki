@@ -54,7 +54,24 @@ Query commands for rquery are given with the `-q "<query commands>"` or `--query
 Multiple query commands are separated by `|`, and there is no sequence requirement between query commands. For example, select can be before or after filter.<br/>
 But if there are multiple identical commands appearing, the content of the latter command will replace the content of the former.<br/>
 For example: `rq -q "s @1, @2 | s @1" myfile`, will only output @2 content.<br/>
-**Note**: To make sure we can get the accurate result as expected, we will use the first matched row by default to detect the data type of each field (column). We currently support four data types: _string_, _long_, _double_ and _date_ . <br/>
+**Note**: To make sure we can get the accurate result as expected, we will use the first matched row by default to detect the data type of each field (column). We currently support four data types: _string_, _long_, _double_ and _date_ . If mixed data type involved in an expression, the most compatible data type will be adopted. The compatibilities of different data types are listed below,<br/>
+
+<html>
+<body>
+<!--StartFragment-->
+
+compatibility | long | double | date | string
+-- | -- | -- | -- | --
+long | long | double | string | string
+double | long | double | string | string
+date | string | string | date | string
+string | string | string | string | string
+
+<br class="Apple-interchange-newline"><!--EndFragment-->
+</body>
+</html>
+
+
 The following are all query command options available in the current version:<br/>
 
 **Quick links**<br/>
