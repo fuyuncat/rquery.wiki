@@ -463,6 +463,8 @@ RQuery also provide many runtime options to run complex query, make the result m
 [--progress](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--progress--p)<br/>
 [--detecttyperows](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--detecttyperows--d)<br/>
 [--variable](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--variable--v)<br/>
+[--outputformat](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--outputformat--o)<br/>
+[--delimiter](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--delimiter--i)<br/>
 
 -----------
 
@@ -629,6 +631,66 @@ $ rq -v "v:1:@v*2;r:@1;r:@v" -q "s @raw,@r[1][2] | f @1=@r[1][1]" samples/dupids
 121     256
 21      128
 1232    1024
+```
+
+-----------
+
+### --outputformat (-o)
+`outputformat` indicates to use which format to display the output result, the format can be `text` or `json`. If this option is not provided, the default value is text.<br/>
+**Syntax**: `--outputformat|-o text|json` <br/>
+**Note**: In `text` format, the default delimiter is a `tab` character, it can be changed by the `delimiter` option. <br/>
+
+**Example**<br/>
+```
+$ rq -o json -q "s @1 as id, @2 as value" rand.txt
+{
+        "records": [
+                {
+                        "ID": "a",
+                        "VALUE": "qwq"
+                },
+                {
+                        "ID": "a",
+                        "VALUE": "1213"
+                },
+                {
+                        "ID": "b",
+                        "VALUE": "1.3"
+                },
+                {
+                        "ID": "b",
+                        "VALUE": "1221"
+                },
+                {
+                        "ID": "a",
+                        "VALUE": "1"
+                },
+                {
+                        "ID": "c",
+                        "VALUE": "sf"
+                }
+        ],
+        "MatchedLines": 6,
+        "SelectedRows": 6
+}
+```
+
+-----------
+
+### --delimiter (-i)
+`delimiter` sets the delimiter character or string to be used to separate the selected fields in `text` format. If this option is not provided, the default value is a `tab` character.<br/>
+**Syntax**: `--delimiter|-d <character or string>` <br/>
+**Note**: The special characters can be represented by escaped characters. `\t` for `tab`, `\n` for `newline`, `\r` for `return`, `\v` for `vertical tab`.<br/>
+
+**Example**<br/>
+```
+$ rq -i "+++++" -q "s @1 as id, @2 as value" rand.txt
+a+++++qwq
+a+++++1213
+b+++++1.3
+b+++++1221
+a+++++1
+c+++++sf
 ```
 
 -----------
