@@ -574,7 +574,14 @@ $ rq -p -q "s count(1)" samples/athletes.csv
 
 **Example**<br/>
 ```
-
+$ rq -q "s @1, datatype(@1)" samples/datatypes.txt
+8       LONG
+8.8     LONG
+Eight   LONG
+$ rq -d 3 -q "s @1, datatype(@1)" samples/datatypes.txt -m error
+8       LONG
+8.8     DOUBLE
+Eight   STRING
 ```
 
 -----------
