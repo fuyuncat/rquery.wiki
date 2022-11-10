@@ -357,7 +357,7 @@ $ rq -n -q "s switch(comparenum(@level,0),1,'+','')+pad('-',@level-1)+@4+'('+@3+
 -----------
 
 ### meanwhile (Abbr. m)
-`meanwhile` command will store one or more side work data set when matching data, these side work data set can be used in other query commands, such as `select`, `filter`.  The side work data set will be stored to a three dimension variable `@R`. The first dimension is the side work data set, the second dimension is the array of map, which mapped selected expression to the calculated result. For example, '@R[1][2]' refer to the second selection of the first side work data set.<br/>
+`meanwhile` command will store one or more side work data set when matching data, these side work data set can be used in other query commands, such as `select`, `filter`.  The side work data set will be stored to a three dimension variable `@R`. The first dimension is the side work data set, the second dimension is the array of map, which mapped selected expression sequence number or alias to the calculated result of the expression. For example, '@R[1][2]' refer to the second selection of the first side work data set.<br/>
 **Syntax**: `meanwhile <expression1_1>[ as <alias1_1>][,<expression1_2>[ as <alias1_2>] ...][ where <logical expression1>][; <expression2_1>[ as <alias2_1>][,<expression2_2>[ as <alias2_2>] ...][ where <logical expression2>]]` <br/>
 The expressions following the `meanwhile` or `m` keywork define the data to be stored in the side work data set, the optional `where` clause defines a filter to filter the data set. Multiple side work data set are separated by `;`. <br/>
 **Note**: If an alias is defined for a selection part in the `meanwhile` command, the alias can be use as the subscript of the second dimension of the variable `@R`. For example, when `m @1 as abc` is involved in the query command, @r[1][aaa] refers to the first selection of the first side work data set. <br/>
@@ -444,6 +444,7 @@ RQuery also provide many runtime options to run complex query, make the result m
 [--recursive](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--recursive--c)<br/>
 [--nameline](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--nameline--n)<br/>
 [--progress](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--progress--p)<br/>
+[--detecttyperows](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--detecttyperows--d)<br/>
 
 -----------
 
@@ -561,5 +562,20 @@ c
 $ rq -p -q "s count(1)" samples/athletes.csv
 'samples/athletes.csv': 245745 bytes(29.18%) read in 2.082000 seconds.
 ...
+```
+
+-----------
+
+### --detecttyperows (-d)
+`detecttyperows` indicates how many rows will be used for detecting data type. If this option is not provided, the default value is 1.<br/>
+**Syntax**: --detecttyperows|-d <Row Number> <br/>
+**Note**: More rows to be used to detect the data type, the result will be more accurate. <br/>
+**Note**: If the size of the field number is variable, each time the field number changed, it will trigger to detect the data types again. <br/>
+
+**Example**<br/>
+```
+
+```
+
 -----------
 
