@@ -1018,7 +1018,7 @@ b 1221
 We defined many inline functions to accomplish specific tasks. There are five types of functions. **Normal Functions**, **Aggregation Functions**, **Analytic Functions**, **Macro Functions** and **Hierarchical function**.<br/>
 
 **Quick Links**<br/>
-[upper(\<string expression\>)](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#upper-string-expression)
+[upper(\<string expression\>)](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#upperstring-expression)
 
 -----------
 
