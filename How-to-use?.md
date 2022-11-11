@@ -620,7 +620,6 @@ Eight   STRING
 
 **Note**: These three types of variables can be mixed defined. If multiple variables, they will be initialized and dynamically calculated according to their definition order, and all variables can be referred (with prefix `@`) in the dynamic variable expressions and array variable expressions. For example, in the variable definition, `-v "va:1;vb:0:@va+@1;r:@2/2:@3>@b;r@3-@b"`, `@va` is a static variable, whose value is `1`; `@vb` is a dynamic variable, whose value will be the result of `@va+@1`; and there are two array variables, if the matched row fulfills the condtion `@3>@b`, the results of the expressions `@2/2` and `@3-@b` will be appended to the arrays. <br/>
 **Note**: The dynamic variable and array variable will be assigned new value (or new member) after a row is matched, before test the filter condition, thus the latest value can be used for filtering.<br/>
-**Note**: More details and examples of user defined variable, please refer to the variable chapter.<br/>
 
 **Example**<br/>
 ```
