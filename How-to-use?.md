@@ -5,7 +5,7 @@
 3. [Query Command Options](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#query-command-options)
 4. [Runtime Options](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#runtime-options)
 5. [Variables](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#variables)
-6. [Functions](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#functions)
+6. [Functions](#functions)
 
 ## Introduction
 -----------
