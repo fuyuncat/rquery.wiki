@@ -376,7 +376,7 @@ $ rq -n -q "s switch(comparenum(@level,0),1,'+','')+pad('-',@level-1)+@4+'('+@3+
 -----------
 
 ### meanwhile (Abbr. m)
-`meanwhile` command will store one or more side work data set when matching data, these side work data set can be used in other query commands, such as `select`, `filter`.  The side work data set will be stored to a three dimension variable `@R`. The first dimension is the side work data set, the second dimension is the array of map, which mapped selected expression sequence number or alias to the calculated result of the expression. For example, '@R[1][2]' refer to the second selection of the first side work data set.<br/>
+`meanwhile` command will store one or more side work data set when matching data, these side work data set can be used in other query commands, such as `select`, `filter`.  The side work data set will be stored to a three dimension variable `@R`. The first dimension is the side work data set, the second dimension is the array of a map, which mapping selected expression sequence number or alias to the calculated result of the expression. For example, '@R[1][2]' refer to the second selection of the first side work data set.<br/>
 **Syntax**: `meanwhile <expression1_1>[ as <alias1_1>][,<expression1_2>[ as <alias1_2>] ...][ where <logical expression1>][; <expression2_1>[ as <alias2_1>][,<expression2_2>[ as <alias2_2>] ...][ where <logical expression2>]]` <br/>
 The expressions following the `meanwhile` or `m` keywork define the data to be stored in the side work data set, the optional `where` clause defines a filter to filter the data set. Multiple side work data set are separated by `;`. <br/>
 **Note**: If an alias is defined for a selection part in the `meanwhile` command, the alias can be use as the subscript of the second dimension of the variable `@R`. For example, when `m @1 as abc` is involved in the query command, @r[1][aaa] refers to the first selection of the first side work data set. <br/>
@@ -755,6 +755,10 @@ You can use variables to make a simple command to complete a complex task. There
    - [@row](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#row)
    - [@%](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#)
    - [@N or @(N-\<N\>)](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#n-or-n-)
+   - [@nodeid](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#nodeid)
+   - [@isleaf](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#isleaf)
+   - [@level](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#level)
+   - [@R](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#r)
 
 -----------
 
@@ -884,7 +888,7 @@ $ rq -q "s @line, @%" test.sh
 
 -----------
 
-#### @N or @(N-<n>)
+#### @N or @(N-\<n\>)
 `@N` represent the last field in current row, `@(N-<n>)` represent the last (N+1)th field in current row. For example, `@N-2` represent the third last field. It could be useful when the file has different field size in different rows. <br/>
 **Note**: If `N-<N>` is out of range of the field size, it will represent the first field.<br/>
 
@@ -896,6 +900,84 @@ $ rq -q "s @line, @1, @(N-1), @N" test.sh -m error
 2       chmod   +x      test
 3       ./test  ./test  ./test
 4
+```
+
+-----------
+
+#### @nodeid
+`@nodeid` represent an unique sequence id of the node of the tree in the hierarchical query. It can only be used in a hierarchical query (when a `tree` is involved in). <br/>
+
+**Example**<br/>
+
+```
+$ rq -n -q "s switch(comparenum(@level,0),1,'+','')+pad('-',@level-1)+@4+'('+@3+')', @nodeid | h k:@1;p:@2 " samples/tree.txt
+/(Root) 1
++Sub1(Branch)   2
++-file1(Leaf)   3
++-file2(Leaf)   4
++-file3(Leaf)   5
++Sub2(Branch)   6
++-file4(Leaf)   7
++-file5(Leaf)   8
+```
+
+-----------
+
+#### @isleaf
+`@isleaf` whether the node of the tree in the hierarchical query is a leaf node or not. If it is a leaf node, it will return 1, otherwise it will return 0. It can only be used in a hierarchical query (when a `tree` is involved in). <br/>
+
+**Example**<br/>
+
+```
+$ rq -n -q "s switch(comparenum(@level,0),1,'+','')+pad('-',@level-1)+@4+'('+@3+')', @isleaf | h k:@1;p:@2 " samples/tree.txt
+/(Root) 0
++Sub1(Branch)   0
++-file1(Leaf)   1
++-file2(Leaf)   1
++-file3(Leaf)   1
++Sub2(Branch)   0
++-file4(Leaf)   1
++-file5(Leaf)   1
+```
+
+-----------
+
+#### @level
+`@level` represent the level of the node of the tree in the hierarchical query. The root node has a level 0, the following children nodes' leave will increase 1. It can only be used in a hierarchical query (when a `tree` is involved in). <br/>
+
+**Example**<br/>
+
+```
+$ rq -n -q "s switch(comparenum(@level,0),1,'+','')+pad('-',@level-1)+@4+'('+@3+')', @level | h k:@1;p:@2 " samples/tree.txt
+/(Root) 0
++Sub1(Branch)   1
++-file1(Leaf)   2
++-file2(Leaf)   2
++-file3(Leaf)   2
++Sub2(Branch)   1
++-file4(Leaf)   2
++-file5(Leaf)   2
+```
+
+-----------
+
+#### @R
+`@R` is the variable to be used to store the side work data set when doing `meanwhile` command or an array variable is set up. <br/>
+**Note**: `@R` is actually a three dimension array. The first dimension is the side work data set, the second dimension is the array of a map, which mapping selected expression sequence number or alias to the calculated result of the expression. For example, '@R[1][2]' refer to the second selection of the first side work data set. <br/>
+`@R` can be used in the `filter` using `in` or `noin` operator to check if the left expression result is equal to one of the array members. It can also be used to join the side work data set with the current main query using `<expression>=@R[<n>][label]`, then you can use `@R[<n>][label]` in the `select` command to displayed the joined data. <br/>
+
+**Example**<br/>
+
+```
+$ rq -q "p d/ /\"\"[]/r |m @1 as aaa, @4 as bbb where @fileid=1 | s @1, @4 | f @fileid=2 and @1 in @r[1][aaa]" tz1.log timezone.log
+192.168.1.2     [22/Jul/2022:01:10:41 -0700]
+192.168.1.1     [22/Jul/2022:01:10:41 +1100]
+192.168.1.1     [22/Jul/2022:01:10:41 -0800]
+192.168.1.1     [22/Jul/2022:01:10:41 +0700]
+192.168.1.1     [22/Jul/2022:01:10:41 +0700]
+192.168.1.1     [22/Jul/2022:01:10:41 +1000]
+192.168.1.2     [22/Jul/2022:01:10:41 -0800]
+192.168.1.2     [22/Jul/2022:01:10:41 -0700]
 ```
 
 -----------
