@@ -759,6 +759,7 @@ You can use variables to make a simple command to complete a complex task. There
    - [@isleaf](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#isleaf)
    - [@level](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#level)
    - [@R](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#r)
+* [User defined Variables](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#user-defined-variables)
 
 -----------
 
@@ -980,6 +981,15 @@ $ rq -q "p d/ /\"\"[]/r |m @1 as aaa, @4 as bbb where @fileid=1 | s @1, @4 | f @
 192.168.1.2     [22/Jul/2022:01:10:41 -0700]
 ```
 
+### User defined Variables
+User defined variables can be defined in `--variable` runtime option. More information about user defined variable can be found at [--variable](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--variable--v) chapter. <br/>
+
 -----------
 
+## Functions
+We defined many inline functions to accomplish specific tasks. There are five types of functions. **Normal Functions**, **Aggregation Functions**, **Analytic Functions**, **Macro Functions** and **Hierarchical function**.<br/>
 
+**Quick Links**<br/>
+[upper(\<string expression\>)](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#upper-string-expression)
+
+-----------
