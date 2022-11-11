@@ -620,6 +620,7 @@ Eight   STRING
 
 **Note**: These three types of variables can be mixed defined. If multiple variables, they will be initialized and dynamically calculated according to their definition order, and all variables can be referred (with prefix `@`) in the dynamic variable expressions and array variable expressions. For example, in the variable definition, `-v "va:1;vb:0:@va+@1;r:@2/2:@3>@b;r@3-@b"`, `@va` is a static variable, whose value is `1`; `@vb` is a dynamic variable, whose value will be the result of `@va+@1`; and there are two array variables, if the matched row fulfills the condtion `@3>@b`, the results of the expressions `@2/2` and `@3-@b` will be appended to the arrays. <br/>
 **Note**: The dynamic variable and array variable will be assigned new value (or new member) after a row is matched, before test the filter condition, thus the latest value can be used for filtering.<br/>
+More examples can be found at [User defined Variables](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#user-defined-variables) chapter. <br/>
 
 **Example**<br/>
 ```
@@ -982,6 +983,34 @@ $ rq -q "p d/ /\"\"[]/r |m @1 as aaa, @4 as bbb where @fileid=1 | s @1, @4 | f @
 
 ### User defined Variables
 User defined variables can be defined in `--variable` runtime option. More information about user defined variable can be found at [--variable](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--variable--v) chapter. <br/>
+
+**Example**<br/>
+
+Pass a operating system variable as a static variable to rquery:<br/>
+```
+$ rq -v "h:$(hostname)" -q "s @file+'@'+@h, @raw" rand.txt
+rand.txt@myhost       a qwq
+rand.txt@myhost       a 1213
+rand.txt@myhost       b 1.3
+rand.txt@myhost       b 1221
+rand.txt@myhost       a 1
+rand.txt@myhost       c sf
+```
+
+Get the accumulated value of a field using a dynamic variable:<br/>
+```
+$ rq -n -v "s:0:@s+h3" -q "s h3, @s" samples/csvnum.csv
+1       1
+2       3
+3       6
+```
+
+Eliminate the duplicated rows based on a specific key field using an array variable:<br/>
+```
+$ rq -v "r:@1" -q "s @raw | f rcount(1,1,@1)=2" rand.txt
+a 1213
+b 1221
+```
 
 -----------
 
