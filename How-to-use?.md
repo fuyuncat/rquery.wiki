@@ -65,7 +65,7 @@ For example: `rq -q "s @1, @2 | s @1" myfile`, will only output @2 content.<br/>
 compatibility | long | double | date | string
 -- | -- | -- | -- | --
 long | long | double | string | string
-double | long | double | string | string
+double | double | double | string | string
 date | string | string | date | string
 string | string | string | string | string
 
