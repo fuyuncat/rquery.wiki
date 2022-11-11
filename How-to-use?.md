@@ -753,6 +753,8 @@ You can use variables to make a simple command to complete a complex task. There
    - [@line](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#line)
    - [@fileline](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#fileline)
    - [@row](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#row)
+   - [@%](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#)
+   - [@N or @(N-\<N\>)](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#n-or-n-)
 
 -----------
 
