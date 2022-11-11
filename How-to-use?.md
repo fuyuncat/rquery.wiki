@@ -984,7 +984,7 @@ $ rq -q "p d/ /\"\"[]/r |m @1 as aaa, @4 as bbb where @fileid=1 | s @1, @4 | f @
 ### User defined Variables
 User defined variables can be defined in `--variable` runtime option. More information about user defined variable can be found at [--variable](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--variable--v) chapter. <br/>
 
-**Example**<br/>
+**Examples**<br/>
 
 Pass a operating system variable as a static variable to rquery:<br/>
 ```
@@ -1019,5 +1019,17 @@ We defined many inline functions to accomplish specific tasks. There are five ty
 
 **Quick Links**<br/>
 [upper(\<string expression\>)](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#upper-string-expression)
+
+-----------
+
+#### @upper(\<string expression\>)]
+`@upper(<string expression>)]` returns the upper case of the string calculated from the specific expression. <br/>
+
+**Example**<br/>
+
+```
+$ rq -q "s upper(@raw)" "aBcDeFg"
+ABCDEFG
+```
 
 -----------
