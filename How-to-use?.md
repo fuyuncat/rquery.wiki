@@ -747,7 +747,7 @@ You can use variables to make a simple command to complete a complex task. There
 **Quick Links**<br/>
 * [System Variables](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#system-variables)
    - [@raw](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#raw)
-   - [@field\<N\>](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#fieldn)
+   - [@field\<N\>](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#fieldn-or-n)
    - [@file](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#file)
    - [@fileid](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#fileid)
    - [@line](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#line)
@@ -785,8 +785,8 @@ c sf
 
 -----------
 
-#### @field\<N\>
-`@field<N>` or `@<n>` represents the fields of the matched line, <N> is the field sequence number. For example `@1` or `@field1` represents the first field. <br/>
+#### @field\<N\> or @\<N\>
+`@field<N>` or `@<N>` represents the fields of the matched line, <N> is the field sequence number. For example `@1` or `@field1` represents the first field. <br/>
 **Note**: In the `extrafilter`, `@field<n>` represents the selected fields instead of the original fields in the matched rows.<br/>
 
 **Example**<br/>
