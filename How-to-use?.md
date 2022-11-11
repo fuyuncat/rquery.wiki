@@ -867,4 +867,35 @@ $ rq -q "s @row, @line, @raw | f @1='b'" rand.txt
 
 -----------
 
+#### @%
+`@%` represent the number of fields in current row. It could be useful when the file has different field size in different rows. <br/>
+
+**Example**<br/>
+
+```
+$ rq -q "s @line, @%" test.sh
+1       6
+2       3
+3       1
+4       1
+```
+
+-----------
+
+#### @N or @(N-<n>)
+`@N` represent the last field in current row, `@(N-<n>)` represent the last (N+1)th field in current row. For example, `@N-2` represent the third last field. It could be useful when the file has different field size in different rows. <br/>
+**Note**: If `N-<N>` is out of range of the field size, it will represent the first field.<br/>
+
+**Example**<br/>
+
+```
+$ rq -q "s @line, @1, @(N-1), @N" test.sh -m error
+1       g++     -o      test
+2       chmod   +x      test
+3       ./test  ./test  ./test
+4
+```
+
+-----------
+
 
