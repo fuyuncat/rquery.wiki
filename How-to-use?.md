@@ -1,10 +1,10 @@
 ## Index
 -----------
-1. [Introduction](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#introduction)
-2. [Execution Mode](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#execution-mode)
-3. [Query Command Options](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#query-command-options)
-4. [Runtime Options](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#runtime-options)
-5. [Variables](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#variables)
+1. [Introduction](#introduction)
+2. [Execution Mode](#execution-mode)
+3. [Query Command Options](#query-command-options)
+4. [Runtime Options](#runtime-options)
+5. [Variables](#variables)
 6. [Functions](#functions)
 
 ## Introduction
@@ -77,19 +77,19 @@ string | string | string | string | string
 The following are all query command options available in the current version:<br/>
 
 **Quick links**<br/>
-- [parse](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#parse-abbr-p)<br/>
-- [select](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#select-abbr-s)<br/>
-- [filter](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#filter-abbr-f)<br/>
-- [sort](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#sort-abbr-o)<br/>
-- [unique](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#unique-abbr-u)<br/>
-- [limit](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#limit-abbr-l)<br/>
-- [group](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#group-abbr-g)<br/>
-- [set](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#set-abbr-t)<br/>
-- [tree](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#tree-abbr-h)<br/>
-- [meanwhile](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#meanwhile-abbr-m)<br/>
-- [extrafilter](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#extrafilter-abbr-e)<br/>
-- [report](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#report-abbr-r)<br/>
-- [file output](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#file-output--or-)<br/>
+- [parse](#parse-abbr-p)<br/>
+- [select](#select-abbr-s)<br/>
+- [filter](#filter-abbr-f)<br/>
+- [sort](#sort-abbr-o)<br/>
+- [unique](#unique-abbr-u)<br/>
+- [limit](#limit-abbr-l)<br/>
+- [group](#group-abbr-g)<br/>
+- [set](#set-abbr-t)<br/>
+- [tree](#tree-abbr-h)<br/>
+- [meanwhile](#meanwhile-abbr-m)<br/>
+- [extrafilter](#extrafilter-abbr-e)<br/>
+- [report](#report-abbr-r)<br/>
+- [file output](#file-output--or-)<br/>
 
 -----------
 
@@ -456,19 +456,19 @@ $ cat /tmp/ip_192.168.1.1.log
 RQuery also provide many runtime options to run complex query, make the result more accurate, format output and show more extra information. <br/>
 
 **Quick Links**<br/>
-[--help](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--help--h)<br/>
-[--readmode](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--readmode--r)<br/>
-[--buffsize](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--buffsize--b)<br/>
-[--skip](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--skip--s)<br/>
-[--recursive](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--recursive--c)<br/>
-[--nameline](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--nameline--n)<br/>
-[--progress](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--progress--p)<br/>
-[--detecttyperows](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--detecttyperows--d)<br/>
-[--variable](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--variable--v)<br/>
-[--outputformat](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--outputformat--o)<br/>
-[--delimiter](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--delimiter--i)<br/>
-[--fieldheader](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--fieldheader--f)<br/>
-[--msglevel](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--msglevel--m)<br/>
+[--help](#--help--h)<br/>
+[--readmode](#--readmode--r)<br/>
+[--buffsize](#--buffsize--b)<br/>
+[--skip](#--skip--s)<br/>
+[--recursive](#--recursive--c)<br/>
+[--nameline](#--nameline--n)<br/>
+[--progress](#--progress--p)<br/>
+[--detecttyperows](#--detecttyperows--d)<br/>
+[--variable](#--variable--v)<br/>
+[--outputformat](#--outputformat--o)<br/>
+[--delimiter](#--delimiter--i)<br/>
+[--fieldheader](#--fieldheader--f)<br/>
+[--msglevel](#--msglevel--m)<br/>
 
 -----------
 
@@ -620,7 +620,7 @@ Eight   STRING
 
 **Note**: These three types of variables can be mixed defined. If multiple variables, they will be initialized and dynamically calculated according to their definition order, and all variables can be referred (with prefix `@`) in the dynamic variable expressions and array variable expressions. For example, in the variable definition, `-v "va:1;vb:0:@va+@1;r:@2/2:@3>@b;r@3-@b"`, `@va` is a static variable, whose value is `1`; `@vb` is a dynamic variable, whose value will be the result of `@va+@1`; and there are two array variables, if the matched row fulfills the condtion `@3>@b`, the results of the expressions `@2/2` and `@3-@b` will be appended to the arrays. <br/>
 **Note**: The dynamic variable and array variable will be assigned new value (or new member) after a row is matched, before test the filter condition, thus the latest value can be used for filtering.<br/>
-More examples can be found at [User defined Variables](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#user-defined-variables) chapter. <br/>
+More examples can be found at [User defined Variables](#user-defined-variables) chapter. <br/>
 
 **Example**<br/>
 ```
@@ -745,21 +745,21 @@ You can use variables to make a simple command to complete a complex task. There
 * The **User Defined Variables** makes your query more flexible, it can helps you complete a complex query with a few simple query commands.<br/>
 
 **Quick Links**<br/>
-* [System Variables](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#system-variables)
-   - [@raw](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#raw)
-   - [@field\<N\>](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#fieldn-or-n)
-   - [@file](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#file)
-   - [@fileid](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#fileid)
-   - [@line](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#line)
-   - [@fileline](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#fileline)
-   - [@row](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#row)
-   - [@%](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#)
-   - [@N or @(N-\<N\>)](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#n-or-n-)
-   - [@nodeid](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#nodeid)
-   - [@isleaf](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#isleaf)
-   - [@level](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#level)
-   - [@R](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#r)
-* [User defined Variables](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#user-defined-variables)
+* [System Variables](#system-variables)
+   - [@raw](#raw)
+   - [@field\<N\>](#fieldn-or-n)
+   - [@file](#file)
+   - [@fileid](#fileid)
+   - [@line](#line)
+   - [@fileline](#fileline)
+   - [@row](#row)
+   - [@%](#)
+   - [@N or @(N-\<N\>)](#n-or-n-)
+   - [@nodeid](#nodeid)
+   - [@isleaf](#isleaf)
+   - [@level](#level)
+   - [@R](#r)
+* [User defined Variables](#user-defined-variables)
 
 -----------
 
@@ -982,7 +982,7 @@ $ rq -q "p d/ /\"\"[]/r |m @1 as aaa, @4 as bbb where @fileid=1 | s @1, @4 | f @
 ```
 
 ### User defined Variables
-User defined variables can be defined in `--variable` runtime option. More information about user defined variable can be found at [--variable](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#--variable--v) chapter. <br/>
+User defined variables can be defined in `--variable` runtime option. More information about user defined variable can be found at [--variable](#--variable--v) chapter. <br/>
 
 **Examples**<br/>
 
@@ -1018,7 +1018,7 @@ b 1221
 We defined many inline functions to accomplish specific tasks. There are five types of functions. **Normal Functions**, **Aggregation Functions**, **Analytic Functions**, **Macro Functions** and **Hierarchical function**.<br/>
 
 **Quick Links**<br/>
-[upper(\<string expression\>)](https://github.com/fuyuncat/rquery/wiki/How-to-use%3F#upperstring-expression)
+[upper(\<string expression\>)](#upperstring-expression)
 
 -----------
 
