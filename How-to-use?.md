@@ -1015,10 +1015,15 @@ b 1221
 -----------
 
 ## Functions
-We defined many inline functions to accomplish specific tasks. There are five types of functions. **Normal Functions**, **Aggregation Functions**, **Analytic Functions**, **Macro Functions** and **Hierarchical function**.<br/>
+We defined more than 100 inline functions to accomplish specific tasks. There are five types of functions. **Normal Functions**, **Aggregation Functions**, **Analytic Functions**, **Macro Functions** and **Hierarchical function**.<br/>
 
 **Quick Links**<br/>
-[upper(\<string expression\>)](#upperstring-expression)
+* [Normal Functions](#normal-functions)
+   - [upper(\<string expression\>)](#upperstring-expression)
+-----------
+
+### Normal Functions
+Most of the normal functions (except the hierarchical functions can only be used in the hierarchical query) can be used in any expressions. 
 
 -----------
 
