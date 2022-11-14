@@ -104,15 +104,18 @@ Extra flags in the tail can be used to specify more parsing behaviors.<br/>
    - `r` flag indicates the command to treat the repeated delimiters as one delimiter. For example, `p d/-/r` will split "abc--def" to two fields. If `s` is not provided, it will be split to three fields. <br/>
    - `s` flag indicates the command to reserve leading space need if a space is specified as a delimiter, otherwise, the leading space will be trimmed. For example, `p d/ /` will treat " abc" as one field, as the space is trimmed, while `p d/ /s` will treat it as two fields.<br/>
 
-**Note**: If `parse` command is not provide, a space as a delimiter will be used by default, '""' will be the field quoters, and the delimiter can be repeated, which is equivalent to `p d/ /""/r` .<br/>
-**Note**: As `|` is a special character being used to split the query commands, if a `|` needs to be involved in the pattern string, it needs to be escaped using `\`, for example, `p d/\|/` .<br/>
+   **Note**: If `parse` command is not provide, a space as a delimiter will be used by default, '""' will be the field quoters, and the delimiter can be repeated, which is equivalent to `p d/ /""/r` .<br/>
+   **Note**: As `|` is a special character being used to split the query commands, if a `|` needs to be involved in the pattern string, it needs to be escaped using `\`, for example, `p d/\|/` .<br/>
 
 * Wildcard Mode: `w` flag is specified. <br/>
 In this mode, `*` in the pattern string will match one or more characters. For example, `p w/*-*.*/` will treat "ab-c.txt" as three fields, "ab", "c" and "txt".<br/>
+
 * Regular Expression Mode: None flag specified. <br/>
 In this mode, the pattern string is a regular pattern expression. For example, `p /(\S+) (\S+) (\S+) \[([^\n]+)\]/`<br/>
 The regular pattern expression can include named group, which can be used as field names in the other query commands. For example, `p /(?P<host>\S+) (\S+) (?P<user>\S+) \[(?P<time>[^\n]+)\]/ | s host, time`<br/>
-More regular expression info can be found at [regular-expressions.info](https://www.regular-expressions.info/refext.html).<br/>
+A regular expression pattern is formed by a sequence of characters. <br/>
+Regular expression operations look sequentially for matches between the characters of the pattern and the characters in the target sequence: In principle, each character in the pattern is matched against the corresponding character in the target sequence, one by one. But the regex syntax allows for special characters and expressions in the pattern:<br/>
+More regular expression info can be found at [ECMAScript](https://cplusplus.com/reference/regex/ECMAScript/) and [regular-expressions.info](https://www.regular-expressions.info/refext.html).<br/>
 
 **Example**<br/>
 ```
