@@ -464,6 +464,7 @@ RQuery also provide many runtime options to run complex query, make the result m
 **Quick Links**<br/>
 [--help](#--help--h)<br/>
 [--readmode](#--readmode--r)<br/>
+[--fileheader](#--fileheader--e)<br/>
 [--buffsize](#--buffsize--b)<br/>
 [--skip](#--skip--s)<br/>
 [--recursive](#--recursive--c)<br/>
@@ -509,6 +510,24 @@ If keyword `buffer` is provided, rquery will read the file content into a fixed-
 ```
 $ rq -r line -q "s count(1)" access.log
 672
+```
+
+-----------
+
+### --fileheader (-e)
+`fileheader` indicates rqurey to read the file basic info only, not read the file content.  If this option is not provided, the default value is `no`.<br/>
+**Syntax**: `--fileheader|-e [y[es]|n[o]]` <br/>
+`yes` or `y` indicates to read the file header only, `no` or `n` indicates to read the file content. If no keyword is provided, the default value is `yes`. <br/>
+**Note**: If you only want to do operations against the file itself, not the file content, e.g., searching file name, get file size, rename file, you can turn this option on, it will skip reading file content, hence, improve performance. <br/>
+
+**Example**<br/>
+
+```
+$ ./rq -c -e -q "s filesize(@file), @file | f filesize(@file)>1000000" ./
+3471402 ./samples/mydb_ora_63823.trc
+429254130       ./apache_access_log.08072022
+2446680 ./rquery.o
+...
 ```
 
 -----------
@@ -620,6 +639,7 @@ Eight   STRING
 ### --textonly (-t)
 `textonly` indicates whether treat all fields as string. If this option is not provided, the default value is `No`.<br/>
 **Syntax**: `--textonly|-t [y[es]|n[o]]` <br/>
+`Yes` indicates to process all fields to string, `no` indicates to detect the data type against the content. If no keyword is provided, the default value is `yes`. <br/>
 **Note**: If the size of the field number is variable, each time the field number changed, it will trigger to detect the data types again. If you only use string data type in your query, setting this option on will not detect the data type, hence, it will improve performance. <br/>
 
 **Example**<br/>
