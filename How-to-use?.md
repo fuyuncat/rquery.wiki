@@ -470,6 +470,7 @@ RQuery also provide many runtime options to run complex query, make the result m
 [--nameline](#--nameline--n)<br/>
 [--progress](#--progress--p)<br/>
 [--detecttyperows](#--detecttyperows--d)<br/>
+[--textonly](#--textonly--t)<br/>
 [--variable](#--variable--v)<br/>
 [--outputformat](#--outputformat--o)<br/>
 [--delimiter](#--delimiter--i)<br/>
