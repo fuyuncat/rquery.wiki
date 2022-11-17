@@ -117,6 +117,9 @@ A regular expression pattern is formed by a sequence of characters. <br/>
 Regular expression operations look sequentially for matches between the characters of the pattern and the characters in the target sequence: In principle, each character in the pattern is matched against the corresponding character in the target sequence, one by one. But the regex syntax allows for special characters and expressions in the pattern:<br/>
 More regular expression info can be found at [ECMAScript](https://cplusplus.com/reference/regex/ECMAScript/) and [regular-expressions.info](https://www.regular-expressions.info/refext.html).<br/>
 
+* Line Mode: `l` flag is specified. <br/>
+In this mode, The whole line will be treated as one field. It will more efficient than other modes if you don't need to split the lines.<br/>
+
 **Example**<br/>
 ```
 $ rq -q "p d/-/ | s @3" "abc-def-ghi"
@@ -609,6 +612,23 @@ $ rq -d 3 -q "s @1, datatype(@1)" samples/datatypes.txt
 8       LONG
 8.8     DOUBLE
 Eight   STRING
+```
+
+-----------
+
+### --textonly (-t)
+`textonly` indicates whether treat all fields as string. If this option is not provided, the default value is `No`.<br/>
+**Syntax**: `--textonly|-t [y[es]|n[o]]` <br/>
+**Note**: If the size of the field number is variable, each time the field number changed, it will trigger to detect the data types again. If you only use string data type in your query, setting this option on will not detect the data type, hence, it will improve performance. <br/>
+
+**Example**<br/>
+```
+$ rq -p -q "s sum(countword(@raw))" samples/mydb_ora_63823.trc
+'samples/mydb_ora_63823.trc': 3471402 bytes(100.00%) read in 48.040000 seconds.
+269851
+$ ./rq -t -p -q "s sum(countword(@raw))" samples/mydb_ora_63823.trc
+'samples/mydb_ora_63823.trc': 3471402 bytes(100.00%) read in 12.749000 seconds.
+269851
 ```
 
 -----------
