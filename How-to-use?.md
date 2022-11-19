@@ -225,9 +225,9 @@ $ rq -q "s @1, @2 | o 2" list.txt
 -----------
 
 ### unique (Abbr. u)
-`unique` command will eliminate the duplicated records to make sure each row in the result set is unique. <br/>
-**Syntax**: `unique` <br/>
-`unique` does not have any options. <br/>
+`unique` command will eliminate the duplicated records or/and selection field to make sure each row in the result set is unique. <br/>
+**Syntax**: `unique` [(r)ecord][(f)ield] <br/>
+`(r)ecord` indicates to make the records unique, `(f)ield` indicates to make the selection fields unique, they can be combined to gother. If no option is provided, `record` is the default value. <br/>
 
 **Example**<br/>
 
