@@ -103,6 +103,7 @@ The quoters specify the quoters (need to be paired) to quote the fields, the del
 Extra flags in the tail can be used to specify more parsing behaviors.<br/>
    - `r` flag indicates the command to treat the repeated delimiters as one delimiter. For example, `p d/-/r` will split "abc--def" to two fields. If `s` is not provided, it will be split to three fields. <br/>
    - `s` flag indicates the command to reserve leading space need if a space is specified as a delimiter, otherwise, the leading space will be trimmed. For example, `p d/ /` will treat " abc" as one field, as the space is trimmed, while `p d/ /s` will treat it as two fields.<br/>
+   - `c` flag indicates the command to treat each character instead of a whole string as delimiter. For example, `p d/-,/c` will split "abc-def,ghi" to three fields. If `c` is not provided, it will use the whole string to as delimiter. <br/>
 
    **Note**: If `parse` command is not provide, a space as a delimiter will be used by default, '""' will be the field quoters, and the delimiter can be repeated, which is equivalent to `p d/ /""/r` .<br/>
    **Note**: As `|` is a special character being used to split the query commands, if a `|` needs to be involved in the pattern string, it needs to be escaped using `\`, for example, `p d/\|/` .<br/>
