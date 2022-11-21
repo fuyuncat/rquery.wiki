@@ -82,6 +82,7 @@ The following are all query command options available in the current version:<br
 - [filter](#filter-abbr-f)<br/>
 - [sort](#sort-abbr-o)<br/>
 - [unique](#unique-abbr-u)<br/>
+- [duplicate](#duplicate-abbr-d)<br/>
 - [limit](#limit-abbr-l)<br/>
 - [group](#group-abbr-g)<br/>
 - [set](#set-abbr-t)<br/>
@@ -237,6 +238,26 @@ jane
 kwood
 pchow
 janez
+```
+
+-----------
+
+### duplicate (Abbr. d)
+`duplicate` command will make specific number of copies of the records fulfilled the filter condition. <br/>
+**Syntax**: `unique` <number expression>[ where <filter condition>] <br/>
+<number expression> is a expression to generate an integer number. <filter condition> is optional, it can be used to choose which records need to be duplicated. <br/>
+
+**Example**<br/>
+
+```
+$ rq -q "p d/ /\"\"[]/ | s @6,count(1),@dupid |g @6 | o 2 | d 2 where count(1)>100" logs/g_access_log.loh
+406     1       1
+403     25      1
+404     59      1
+200     626     1
+200     626     2
+302     4073    1
+302     4073    2
 ```
 
 -----------
