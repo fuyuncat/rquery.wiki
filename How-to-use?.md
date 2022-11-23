@@ -16,6 +16,9 @@ It can find the specified content from the specified text content, such as log f
 The following is the detailed function introduction of rquery.
 </p>
 
+A quick example -- list the files under a folder whose size greater than 10000b:<br/>
+`ls -l /tmp/ | rq -q "s @9, @5 | f @5>10000"`
+
 -----------
 ## Execution Mode
 
