@@ -1097,12 +1097,12 @@ We defined more than 100 inline functions to accomplish specific tasks. There ar
 **Quick Links**<br/>
 * [Normal Functions](#normal-functions)
    * [String Functions](#string-functions)
-      - [upper(\<string expression\>)](#upperstring-expression)
-      - [lower(\<string expression\>)](#lowerstring-expression)
-      - [strlen(\<string expression\>)](#strlenstring-expression)
-      - [isnull(\<string expression\>)](#isnullstring-expression)
-      - [instr(\<string expression\>,\<substring expression\>)](#instrstring-expressionsubstring-expression)
-      - [substr(\<string expression\>,\<start position\>[,\<length\>])](#upperstring-expressionstart-positionlength)
+      - [upper](#upperstring-expression)
+      - [lower](#lowerstring-expression)
+      - [strlen](#strlenstring-expression)
+      - [isnull](#isnullstring-expression)
+      - [instr](#instrstring-expressionsubstring-expression)
+      - [substr](#upperstring-expressionstart-positionlength)
 -----------
 
 ### Normal Functions
