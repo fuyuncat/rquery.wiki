@@ -1096,15 +1096,21 @@ We defined more than 100 inline functions to accomplish specific tasks. There ar
 
 **Quick Links**<br/>
 * [Normal Functions](#normal-functions)
-   - [upper(\<string expression\>)](#upperstring-expression)
+   * [String Functions](#string-functions)
+      - [upper(\<string expression\>)](#upperstring-expression)
 -----------
 
 ### Normal Functions
-Most of the normal functions (except the hierarchical functions can only be used in the hierarchical query) can be used in any expressions. 
+Most of the normal functions (except the hierarchical functions can only be used in the hierarchical query) can be used in any expressions. <br/>
 
 -----------
 
-#### @upper(\<string expression\>)]
+#### String Functions
+The functions listed below are the ones working on string(s).<br/> 
+
+-----------
+
+##### @upper(\<string expression\>)]
 `@upper(<string expression>)]` returns the upper case of the string calculated from the specific expression. <br/>
 
 **Example**<br/>
@@ -1115,3 +1121,20 @@ ABCDEFG
 ```
 
 -----------
+
+##### @lower(\<string expression\>)]
+`@lower(<string expression>)]` returns the lower case of the string calculated from the specific expression. <br/>
+
+**Example**<br/>
+
+```
+$ rq -q "s lower(@raw)" "aBcDeFg"
+abcdefg
+```
+
+-----------
+
+
+
+This document is not completed yet, we are adding more content.
+
