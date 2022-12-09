@@ -99,7 +99,7 @@ The following are all query command options available in the current version:<br
 
 ### parse (Abbr. p)
 `parse` command indicates how to parse the text content to fields (AKA. Columns). <br/>
-**Syntax**: `parse [d|w]/<pattern>/[<quoters>/][r|s]` <br/>
+**Syntax**: `parse [d|w|q|l]/<pattern>/[<quoters>/][r|s|w]` <br/>
 d|w flag indicate the parsing mode. RQuery supports three parsing modes.<br/>
 * Delimiter Mode: `d` flag is specified. <br/>
 In this mode, the pattern string is a string to be used to split the fields. For example, `p d/-/` specify `-` as the delimiter, a text line, like "abc-def-ghi" will be split to three fields.<br/>
@@ -115,15 +115,23 @@ Extra flags in the tail can be used to specify more parsing behaviors.<br/>
 * Wildcard Mode: `w` flag is specified. <br/>
 In this mode, `*` in the pattern string will match one or more characters. For example, `p w/*-*.*/` will treat "ab-c.txt" as three fields, "ab", "c" and "txt".<br/>
 
+* Line Mode: `l` flag is specified. <br/>
+In this mode, the whole line will be treated as one field. It will more efficient than other modes if you don't need to split the lines.<br/>
+
+* Quick Mode: `q` flag is specified. <br/>
+In this mode, the whole line will returned if it matches the patter. This mode is much faster than other modes.<br/>
+**Note**: all other query commands will not be available in this mode. <br/>
+Extra flags in the tail can be used to specify more parsing behaviors.<br/>
+   - `r` flag indicates to match regular pattern. <br/>
+   - `w` flag indicates to match wildcard pattern. <br/>
+   - If no flag is provided, it will match the lines containing the pattern string.<br/>
+
 * Regular Expression Mode: None flag specified. <br/>
 In this mode, the pattern string is a regular pattern expression. For example, `p /(\S+) (\S+) (\S+) \[([^\n]+)\]/`<br/>
 The regular pattern expression can include named group, which can be used as field names in the other query commands. For example, `p /(?P<host>\S+) (\S+) (?P<user>\S+) \[(?P<time>[^\n]+)\]/ | s host, time`<br/>
 A regular expression pattern is formed by a sequence of characters. <br/>
 Regular expression operations look sequentially for matches between the characters of the pattern and the characters in the target sequence: In principle, each character in the pattern is matched against the corresponding character in the target sequence, one by one. But the regex syntax allows for special characters and expressions in the pattern:<br/>
 More regular expression info can be found at [ECMAScript](https://cplusplus.com/reference/regex/ECMAScript/) and [regular-expressions.info](https://www.regular-expressions.info/refext.html).<br/>
-
-* Line Mode: `l` flag is specified. <br/>
-In this mode, The whole line will be treated as one field. It will more efficient than other modes if you don't need to split the lines.<br/>
 
 **Example**<br/>
 ```
