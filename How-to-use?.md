@@ -1092,7 +1092,7 @@ b 1221
 -----------
 
 ## Functions
-We defined more than 100 inline functions to accomplish specific tasks. There are five types of functions. **Normal Functions**, **Aggregation Functions**, **Analytic Functions**, **Macro Functions** and **Hierarchical function**.<br/>
+We defined more than 200 functions to accomplish specific tasks. There are five types of functions. **Normal Functions**, **Aggregation Functions**, **Analytic Functions**, **Macro Functions** and **Hierarchical function**.<br/>
 
 **Quick Links**<br/>
 * [Normal Functions](#normal-functions)
@@ -1106,7 +1106,7 @@ We defined more than 100 inline functions to accomplish specific tasks. There ar
 -----------
 
 ### Normal Functions
-Most of the normal functions (except the hierarchical functions can only be used in the hierarchical query) can be used in any expressions. <br/>
+Most of the normal functions (except the hierarchical functions can only be used in the hierarchical query) can be used in any expressions. According to the object the functions operating on, we divide them into five categories: string functions, math functions, datetime functions, file functions, R array functions and miscellaneous functions.<br/>
 
 -----------
 
