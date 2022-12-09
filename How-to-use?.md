@@ -1115,7 +1115,7 @@ The functions listed below are the ones working on string(s).<br/>
 
 -----------
 
-##### **upper**
+##### upper
 **Syntax**: upper(\<string expression\>)
 `upper(<string expression>)]` returns the upper case of the string calculated from the specific expression. <br/>
 
