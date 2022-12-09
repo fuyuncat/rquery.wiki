@@ -1097,12 +1097,12 @@ We defined more than 100 inline functions to accomplish specific tasks. There ar
 **Quick Links**<br/>
 * [Normal Functions](#normal-functions)
    * [String Functions](#string-functions)
-      - [upper](#upperstring-expression)
-      - [lower](#lowerstring-expression)
-      - [strlen](#strlenstring-expression)
-      - [isnull](#isnullstring-expression)
-      - [instr](#instrstring-expressionsubstring-expression)
-      - [substr](#upperstring-expressionstart-positionlength)
+      - [upper](#upper)
+      - [lower](#lower)
+      - [strlen](#strlen)
+      - [isnull](#isnull)
+      - [instr](#instr)
+      - [substr](#substr)
 -----------
 
 ### Normal Functions
@@ -1115,7 +1115,8 @@ The functions listed below are the ones working on string(s).<br/>
 
 -----------
 
-##### upper(\<string expression\>)
+##### upper
+**Syntax**: upper(\<string expression\>)
 `upper(<string expression>)]` returns the upper case of the string calculated from the specific expression. <br/>
 
 **Example**<br/>
@@ -1127,7 +1128,8 @@ ABCDEFG
 
 -----------
 
-##### lower(\<string expression\>)
+##### lower
+**Syntax**: lower(\<string expression\>)
 `lower(<string expression>)]` returns the lower case of the string calculated from the specific expression. <br/>
 
 **Example**<br/>
@@ -1139,7 +1141,8 @@ abcdefg
 
 -----------
 
-##### strlen(\<string expression\>)
+##### strlen
+**Syntax**: strlen(\<string expression\>)
 `strlen(<string expression>)]` returns the length of the string calculated from the specific expression. <br/>
 
 **Example**<br/>
@@ -1151,7 +1154,8 @@ $ rq -q "s strlen(@raw)" "aBcDeFg"
 
 -----------
 
-##### isnull(\<string expression\>)
+##### isnull
+**Syntax**: isnull(\<string expression\>)
 `isnull(<string expression>)]` returns 1 if the string calculated from the specific expression is null(empty), otherwise, it returns 0. <br/>
 
 **Example**<br/>
@@ -1163,7 +1167,8 @@ $ rq -q "s isnull(@raw), isnull('')" "aBcDeFg"
 
 -----------
 
-##### instr(\<string expression\>,\<substring expression\>)
+##### instr
+**Syntax**: instr(\<string expression\>,\<substring expression\>)
 `instr(\<string expression\>,\<substring expression\>)` returns the position of the substring in the string calculated from the specific expression, the position is starting from 0. If it cannot find the substring in the string, it return -1. <br/>
 
 **Example**<br/>
@@ -1175,7 +1180,8 @@ $ rq -q "s instr(@raw,'Bc')" "aBcDeFg"
 
 -----------
 
-##### substr(\<string expression\>,\<start position\>[,\<length\>])
+##### substr
+**Syntax**: substr(\<string expression\>,\<start position\>[,\<length\>])
 `substr(\<string expression\>,\<start position\>[,\<length\>])` returns a substring starting from the specific position in the string calculated from the specific expression. If the length is not provided, it will return the rest of the string. <br/>
 
 **Example**<br/>
