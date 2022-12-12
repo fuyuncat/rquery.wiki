@@ -1232,6 +1232,45 @@ Highlight the numbers **888** in this line.
 
 -----------
 
+##### regmatch
+**Syntax**: regmatch(string str, string pattern, string format)
+`regmatch` return the formatted match of a regular pattern in a string. {N} stands for the Nth matched groups.<br/>
+
+**Example**<br/>
+
+```
+$ rq -q "s regmatch(@raw,'[^1]*111([^2]*)222[^\n]*','I found \"{1}\" .')" "AAA,111,ccc,222,EEE"
+I found ",ccc," .
+```
+
+-----------
+
+##### regcount
+**Syntax**: regcount(string str, string pattern)
+`regcount` returns the number of matches of a regular pattern in a string.<br/>
+
+**Example**<br/>
+
+```
+$ rq -q "s regcount('11.0.asf.12.12.12.12','\d+')" " "
+6
+```
+
+-----------
+
+##### regget
+**Syntax**: regget(string str, string pattern, long index[, long matchseq])
+`regget` returns the specific number of the matches of a regular pattern in a string. The position number starts from 1. If index is a negative number, it will count from the last match in a reversed order, the matchseq stands for the sequence number of the groups in a match. If it is not provided, the default value is 0, which stands for whole the match. <br/>
+
+**Example**<br/>
+
+```
+$ rq -q "s regget('11.0.asf.12.12.18.12','(\d+)\.(\d+)',-1,2)" " "
+12
+```
+
+-----------
+
 
 This document is not completed yet, we are adding more content.
 
