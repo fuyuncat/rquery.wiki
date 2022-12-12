@@ -1193,7 +1193,51 @@ cDe
 
 -----------
 
+##### replace
+**Syntax**: replace(string str, string replace1, string new1[, string replace2, string new2 ...])
+`replace` replace substrings with another string, and returned the new string. It can replace as many as substrings, the multiple replace strings and new strings should be paired. <br/>
+
+**Example**<br/>
+
+```
+$ rq -q "s substr(@raw,'abc','123','fgh','678')" "abcdefgh"
+123de678
+```
+
+-----------
+
+##### regreplace
+**Syntax**: regreplace(string str, string pattern, string format)
+`replace` replace all matches of a regular pattern in a string with a new format string. <br/>
+**Note**: The format string may include format specifiers and escape sequences that are replaced by the characters they represent. The possible specifiers are: <br/>
+<html>
+<body>
+<!--StartFragment--><dd style="border: 0px; font-size: 16px; vertical-align: baseline; margin: 0px 0px 10px 30px; padding: 0px; color: rgb(0, 0, 0); font-family: Roboto, sans-serif; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
+
+characters | replacement
+-- | --
+$n | n-th backreference (i.e., a copy of the n-th matched group specified with parentheses in the regex pattern).n must be an integer value designating a valid backreference, greater than 0, and of two digits at most.
+<table class="boxed" style="border: 0px; margin: 0px; padding: 0px; border-collapse: collapse;"><tbody style="border: 0px; margin: 0px; padding: 0px;"><tr style="border: 0px; margin: 0px; padding: 0px;"><th style="text-align: left; vertical-align: middle; background: rgb(224, 224, 224); border: 1px solid black;">characters</th><th style="text-align: left; vertical-align: middle; background: rgb(224, 224, 224); border: 1px solid black;">replacement</th></tr><tr style="border: 0px; margin: 0px; padding: 0px;"><td style="border: 1px solid black; margin: 0px; padding: 0px; text-align: left; vertical-align: middle;"><tt style="font-family: Inconsolata, monospace;">$</tt><i style="border: 0px; font-size: 16px; vertical-align: baseline; margin: 0px; padding: 0px;">n</i></td><td style="border: 1px solid black; margin: 0px; padding: 0px; text-align: left; vertical-align: middle;"><i style="border: 0px; font-size: 16px; vertical-align: baseline; margin: 0px; padding: 0px;">n</i>-th backreference (i.e., a copy of the<span> </span><i style="border: 0px; font-size: 16px; vertical-align: baseline; margin: 0px; padding: 0px;">n</i>-th matched group specified with parentheses in the regex pattern).<br><i style="border: 0px; font-size: 16px; vertical-align: baseline; margin: 0px; padding: 0px;">n</i><span> </span>must be an integer value designating a valid backreference, greater than 0, and of two digits at most.</td></tr><tr style="border: 0px; margin: 0px; padding: 0px;"><td style="border: 1px solid black; margin: 0px; padding: 0px; text-align: left; vertical-align: middle;"><tt style="font-family: Inconsolata, monospace;">$&amp;</tt></td><td style="border: 1px solid black; margin: 0px; padding: 0px; text-align: left; vertical-align: middle;">A copy of the entire match</td></tr><tr style="border: 0px; margin: 0px; padding: 0px;"><td style="border: 1px solid black; margin: 0px; padding: 0px; text-align: left; vertical-align: middle;"><tt style="font-family: Inconsolata, monospace;">$`</tt></td><td style="border: 1px solid black; margin: 0px; padding: 0px; text-align: left; vertical-align: middle;">The<span> </span><i style="border: 0px; font-size: 16px; vertical-align: baseline; margin: 0px; padding: 0px;">prefix</i><span> </span>(i.e., the part of the target sequence that precedes the match).</td></tr><tr style="border: 0px; margin: 0px; padding: 0px;"><td style="border: 1px solid black; margin: 0px; padding: 0px; text-align: left; vertical-align: middle;"><tt style="font-family: Inconsolata, monospace;">$´</tt></td><td style="border: 1px solid black; margin: 0px; padding: 0px; text-align: left; vertical-align: middle;">The<span> </span><i style="border: 0px; font-size: 16px; vertical-align: baseline; margin: 0px; padding: 0px;">suffix</i><span> </span>(i.e., the part of the target sequence that follows the match).</td></tr><tr style="border: 0px; margin: 0px; padding: 0px;"><td style="border: 1px solid black; margin: 0px; padding: 0px; text-align: left; vertical-align: middle;"><tt style="font-family: Inconsolata, monospace;">$$</tt></td><td style="border: 1px solid black; margin: 0px; padding: 0px; text-align: left; vertical-align: middle;">A single<span> </span><tt style="font-family: Inconsolata, monospace;">$</tt><span> </span>character.</td></tr></tbody></table> | A copy of the entire match
+<html>
+<body>
+<!--StartFragment--><dd style="border: 0px; font-size: 16px; vertical-align: baseline; margin: 0px 0px 10px 30px; padding: 0px; color: rgb(0, 0, 0); font-family: Roboto, sans-serif; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"> | The prefix (i.e., the part of the target sequence that precedes the match).
+$´ | The suffix (i.e., the part of the target sequence that follows the match).
+$ | A single $ character.
+
+</dd><br class="Apple-interchange-newline"><!--EndFragment-->
+</body>
+</html>
+
+**Example**<br/>
+
+```
+$ rq -q "s regreplace('Highlight the numbers 888 in this line.', '[\d]+', '**$&**')" " "
+Highlight the numbers **888** in this line.
+```
+
+-----------
 
 
 This document is not completed yet, we are adding more content.
+
 
