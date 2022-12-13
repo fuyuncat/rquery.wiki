@@ -1103,6 +1103,23 @@ We defined more than 200 functions to accomplish specific tasks. There are five 
       - [isnull](#isnull)
       - [instr](#instr)
       - [substr](#substr)
+      - [replace](#replace)
+      - [regreplace](#regreplace)
+      - [regmatch](#regmatch)
+      - [regcount](#regcount)
+      - [regget](#regget)
+      - [comparestr](#comparestr)
+      - [nocaseComparestr](#nocaseComparestr)
+      - [countword](#countword)
+      - [getword](#getword)
+      - [getpart](#getpart)
+      - [getparts](#getparts)
+      - [countpart](#countpart)
+      - [calparts](#calparts)
+      - [reggetpart](#reggetpart)
+      - [reggetparts](#reggetparts)
+      - [regcountpart](#regcountpart)
+      - [regcalparts](#regcalparts)
 -----------
 
 ### Normal Functions
@@ -1385,6 +1402,60 @@ $ rq -q "s countpart('11:22:33:44:55:66:77:88', ':')" " "
 
 ```
 $ rq -q "s calparts('11:22:33:44:55:66:77:88', ':', 'average', 1, 6)" " "
+38.5
+```
+
+-----------
+
+##### reggetpart
+**Syntax**: reggetpart(string str, string pattern, long partseq)
+`reggetpart` returns the specific sequence group of a string parsed by a regular pattern. The sequence starts from 1.<br/>
+
+**Example**<br/>
+
+```
+$ rq -q "s reggetpart('11:22:33:44:55:66:77:88', '\d+', 6)" " "
+66
+```
+
+-----------
+
+##### reggetparts
+**Syntax**: reggetparts(string str, string pattern, long startseq[, long endseq][, long step])
+`reggetparts` returns a serial of parts of a string parsed by a regular pattern. The returned result will be concatenated by `,`. If no endseq is provided, it will return all parts until the last part. Negative numbers stand for the sequence number counting from the last part. The step indicates it will concatenate every N parts, the default value is 1. The first sequence is 1.<br/>
+
+**Example**<br/>
+
+```
+$ rq -q "s reggetparts('11:22:33:44:55:66:77:88', '\d+', -1, 1, 2)" " "
+88,66,44,22
+```
+
+-----------
+
+##### regcountpart
+**Syntax**: regcountpart(string str, string pattern,[, string quoters])
+`regcountpart` returns the number of parts in a string parsed by a regular pattern. <br/>
+
+**Example**<br/>
+
+```
+$ rq -q "s regcountpart('11:22:33:44:55:66:77:88', '\d+')" " "
+8
+```
+
+-----------
+
+##### regcalparts
+**Syntax**: regcalparts(string str, string pattern, string aggregate_operator, long startseq[, long endseq][, long step])
+`regcalparts` calculates an aggregation operator on a serial of parts of a string parsed by a regular pattern. If no endseq is provided, it will return all parts until the last part. Negative numbers stand for the sequence number counting from the last part. The step indicates it will calculate every N parts, the default value is 1. The first sequence is 1.<br/>
+**Note**: The valid aggregation operators are `sum`, `count`, `uniquecount`, `average`, `max` and `min`.<br/>
+**Note**: The non-number parts will be ignored when doing calculation.<br/>
+
+**Example**<br/>
+
+```
+$ rq -q "s regcalparts('11:22:33:44:55:66:77:88', '\d+', 'average', 1, 6)" " "
 38.5
 ```
 
