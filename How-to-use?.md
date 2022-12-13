@@ -1133,7 +1133,7 @@ The functions listed below are the ones working on string(s).<br/>
 -----------
 
 ##### upper
-**Syntax**: upper(string str)
+**Syntax**: `upper(string str)`<br/>
 `upper` returns the upper case of a string. <br/>
 
 **Example**<br/>
@@ -1146,7 +1146,7 @@ ABCDEFG
 -----------
 
 ##### lower
-**Syntax**: lower(string str)
+**Syntax**: `lower(string str)`<br/>
 `lower` returns the lower case of a string. <br/>
 
 **Example**<br/>
@@ -1159,7 +1159,7 @@ abcdefg
 -----------
 
 ##### strlen
-**Syntax**: strlen(string str)
+**Syntax**: `strlen(string str)`<br/>
 `strlen` returns the length of a string. <br/>
 
 **Example**<br/>
@@ -1172,7 +1172,7 @@ $ rq -q "s strlen(@raw)" "aBcDeFg"
 -----------
 
 ##### isnull
-**Syntax**: isnull(string str)
+**Syntax**: `isnull(string str)`<br/>
 `isnull` returns 1 if the string is null(empty), otherwise, it returns 0. <br/>
 
 **Example**<br/>
@@ -1185,7 +1185,7 @@ $ rq -q "s isnull(@raw), isnull('')" "aBcDeFg"
 -----------
 
 ##### instr
-**Syntax**: instr(string str, string sub)
+**Syntax**: `instr(string str, string sub)`<br/>
 `instr` returns the position of the substring in a string, the position is starting from 0. If it cannot find the substring in the string, it return -1. <br/>
 
 **Example**<br/>
@@ -1198,7 +1198,7 @@ $ rq -q "s instr(@raw,'Bc')" "aBcDeFg"
 -----------
 
 ##### substr
-**Syntax**: substr(string str, long startpos[, long length])
+**Syntax**: `substr(string str, long startpos[, long length])`<br/>
 `substr` returns a substring starting from the specific position in a string. If the length is not provided, it will return the rest of the string. <br/>
 
 **Example**<br/>
@@ -1211,7 +1211,7 @@ cDe
 -----------
 
 ##### replace
-**Syntax**: replace(string str, string replace1, string new1[, string replace2, string new2 ...])
+**Syntax**: `replace(string str, string replace1, string new1[, string replace2, string new2 ...])`<br/>
 `replace` replace substrings with another string, and returned the new string. It can replace as many as substrings, the multiple replace strings and new strings should be paired. <br/>
 
 **Example**<br/>
@@ -1224,7 +1224,7 @@ $ rq -q "s substr(@raw,'abc','123','fgh','678')" "abcdefgh"
 -----------
 
 ##### regreplace
-**Syntax**: regreplace(string str, string pattern, string format)
+**Syntax**: `regreplace(string str, string pattern, string format)`<br/>
 `replace` replace all matches of a regular pattern in a string with a new format string. <br/>
 **Note**: The format string may include format specifiers and escape sequences that are replaced by the characters they represent. The possible specifiers are: <br/>
 <html>
@@ -1250,7 +1250,7 @@ Highlight the numbers **888** in this line.
 -----------
 
 ##### regmatch
-**Syntax**: regmatch(string str, string pattern, string format)
+**Syntax**: `regmatch(string str, string pattern, string format)`<br/>
 `regmatch` return the formatted match of a regular pattern in a string. {N} stands for the Nth matched groups.<br/>
 
 **Example**<br/>
@@ -1263,7 +1263,7 @@ I found ",ccc," .
 -----------
 
 ##### regcount
-**Syntax**: regcount(string str, string pattern)
+**Syntax**: `regcount(string str, string pattern)`<br/>
 `regcount` returns the number of matches of a regular pattern in a string.<br/>
 
 **Example**<br/>
@@ -1276,7 +1276,7 @@ $ rq -q "s regcount('11.0.asf.12.12.12.12','\d+')" " "
 -----------
 
 ##### regget
-**Syntax**: regget(string str, string pattern, long index[, long matchseq])
+**Syntax**: `regget(string str, string pattern, long index[, long matchseq])`<br/>
 `regget` returns the specific number of the matches of a regular pattern in a string. The position number starts from 1. If index is a negative number, it will count from the last match in a reversed order, the matchseq stands for the sequence number of the groups in a match. If it is not provided, the default value is 0, which stands for whole the match. <br/>
 
 **Example**<br/>
@@ -1289,7 +1289,7 @@ $ rq -q "s regget('11.0.asf.12.12.18.12','(\d+)\.(\d+)',-1,2)" " "
 -----------
 
 ##### comparestr
-**Syntax**: comparestr(string str1, string str2)
+**Syntax**: `comparestr(string str1, string str2)`<br/>
 `comparestr` compares two strings, case sensitive, returns a positive number if str1 is greater than st2, returns a negative number if str1 is less than str2, return 0 if they are equal. <br/>
 
 **Example**<br/>
@@ -1302,7 +1302,7 @@ $ rq -q "s comparestr('aBc','abc')" " "
 -----------
 
 ##### nocaseComparestr
-**Syntax**: nocaseComparestr(string str1, string str2)
+**Syntax**: `nocaseComparestr(string str1, string str2)`<br/>
 `nocaseComparestr` compares two strings, case insensitive, returns a positive number if str1 is greater than st2, returns a negative number if str1 is less than str2, return 0 if they are equal. <br/>
 
 **Example**<br/>
@@ -1315,7 +1315,7 @@ $ rq -q "s nocaseComparestr('aBc','abc')" " "
 -----------
 
 ##### comparestr
-**Syntax**: comparestr(string str1, string str2)
+**Syntax**: `comparestr(string str1, string str2)`<br/>
 `comparestr` compares two strings, case sensitive, returns a positive number if str1 is greater than st2, returns a negative number if str1 is less than str2, return 0 if they are equal. <br/>
 
 **Example**<br/>
@@ -1328,7 +1328,7 @@ $ rq -q "s comparestr('aBc','abc')" " "
 -----------
 
 ##### countword
-**Syntax**: countword(string sentence[, string quoters])
+**Syntax**: `countword(string sentence[, string quoters])`<br/>
 `countword` counts the number of words in a sentence, if quoters (can be multiple pairs) are provided, the content between the quoters will be counted as one word. <br/>
 
 **Example**<br/>
@@ -1341,7 +1341,7 @@ $ rq -q "s countword('Long long ago, a little girl (whose name is Lily) lived in
 -----------
 
 ##### getword
-**Syntax**: getword(string sentence, long wordseq[, string quoters])
+**Syntax**: `getword(string sentence, long wordseq[, string quoters])`<br/>
 `getword` returns the specific sequence word in a sentence, if quoters (can be multiple pairs) are provided, the content between the quoters will be counted as one word. The sequence starts from 1.<br/>
 
 **Example**<br/>
@@ -1354,7 +1354,7 @@ $ rq -q "s getword('Long long ago, a little girl (whose name is Lily) lived in a
 -----------
 
 ##### getpart
-**Syntax**: getpart(string str, string delimiter, long partseq[, string quoters])
+**Syntax**: `getpart(string str, string delimiter, long partseq[, string quoters])`<br/>
 `getpart` returns the specific sequence part of a string split by a delimiter, if quoters (can be multiple pairs) are provided, the delimiters between the quoters will be skipped. The sequence starts from 1.<br/>
 
 **Example**<br/>
@@ -1367,7 +1367,7 @@ $ rq -q "s getpart('11:22:33:44:55:66:77:88', ':', 6)" " "
 -----------
 
 ##### getparts
-**Syntax**: getparts(string str, string delimiter, long startseq[, long endseq][, long step][, string quoters])
+**Syntax**: `getparts(string str, string delimiter, long startseq[, long endseq][, long step][, string quoters])`<br/>
 `getparts` returns a serial of parts of a string split by a delimiter. The returned result will be concatenated by the delimiter. If quoters (can be multiple pairs) are provided, the delimiters between the quoters will be skipped. If no endseq is provided, it will return all parts until the last part. Negative numbers stand for the sequence number counting from the last part. The step indicates it will concatenate every N parts, the default value is 1. The first sequence is 1.<br/>
 
 **Example**<br/>
@@ -1380,7 +1380,7 @@ $ rq -q "s getparts('11:22:33:44:55:66:77:88', ':', -1, 1, 2)" " "
 -----------
 
 ##### countpart
-**Syntax**: countpart(string str, string delimiter,[, string quoters])
+**Syntax**: `countpart(string str, string delimiter,[, string quoters])`<br/>
 `countpart` returns the number of parts in a string split by a delimiter. If quoters (can be multiple pairs) are provided, the delimiters between the quoters will be skipped.<br/>
 
 **Example**<br/>
@@ -1393,7 +1393,7 @@ $ rq -q "s countpart('11:22:33:44:55:66:77:88', ':')" " "
 -----------
 
 ##### calparts
-**Syntax**: calparts(string str, string delimiter, string aggregate_operator, long startseq[, long endseq][, long step][, string quoters])
+**Syntax**: `calparts(string str, string delimiter, string aggregate_operator, long startseq[, long endseq][, long step][, string quoters])`<br/>
 `calparts` calculates an aggregation operator on a serial of parts of a string split by a delimiter. If quoters (can be multiple pairs) are provided, the delimiters between the quoters will be skipped. If no endseq is provided, it will return all parts until the last part. Negative numbers stand for the sequence number counting from the last part. The step indicates it will calculate every N parts, the default value is 1. The first sequence is 1.<br/>
 **Note**: The valid aggregation operators are `sum`, `count`, `uniquecount`, `average`, `max` and `min`.<br/>
 **Note**: The non-number parts will be ignored when doing calculation.<br/>
@@ -1408,7 +1408,7 @@ $ rq -q "s calparts('11:22:33:44:55:66:77:88', ':', 'average', 1, 6)" " "
 -----------
 
 ##### reggetpart
-**Syntax**: reggetpart(string str, string pattern, long partseq)
+**Syntax**: `reggetpart(string str, string pattern, long partseq)`<br/>
 `reggetpart` returns the specific sequence group of a string parsed by a regular pattern. The sequence starts from 1.<br/>
 
 **Example**<br/>
@@ -1421,7 +1421,7 @@ $ rq -q "s reggetpart('11:22:33:44:55:66:77:88', '\d+', 6)" " "
 -----------
 
 ##### reggetparts
-**Syntax**: reggetparts(string str, string pattern, long startseq[, long endseq][, long step])
+**Syntax**: `reggetparts(string str, string pattern, long startseq[, long endseq][, long step])`<br/>
 `reggetparts` returns a serial of parts of a string parsed by a regular pattern. The returned result will be concatenated by `,`. If no endseq is provided, it will return all parts until the last part. Negative numbers stand for the sequence number counting from the last part. The step indicates it will concatenate every N parts, the default value is 1. The first sequence is 1.<br/>
 
 **Example**<br/>
@@ -1434,7 +1434,7 @@ $ rq -q "s reggetparts('11:22:33:44:55:66:77:88', '\d+', -1, 1, 2)" " "
 -----------
 
 ##### regcountpart
-**Syntax**: regcountpart(string str, string pattern,[, string quoters])
+**Syntax**: `regcountpart(string str, string pattern,[, string quoters])`<br/>
 `regcountpart` returns the number of parts in a string parsed by a regular pattern. <br/>
 
 **Example**<br/>
@@ -1447,7 +1447,7 @@ $ rq -q "s regcountpart('11:22:33:44:55:66:77:88', '\d+')" " "
 -----------
 
 ##### regcalparts
-**Syntax**: regcalparts(string str, string pattern, string aggregate_operator, long startseq[, long endseq][, long step])
+**Syntax**: `regcalparts(string str, string pattern, string aggregate_operator, long startseq[, long endseq][, long step])`<br/>
 `regcalparts` calculates an aggregation operator on a serial of parts of a string parsed by a regular pattern. If no endseq is provided, it will return all parts until the last part. Negative numbers stand for the sequence number counting from the last part. The step indicates it will calculate every N parts, the default value is 1. The first sequence is 1.<br/>
 **Note**: The valid aggregation operators are `sum`, `count`, `uniquecount`, `average`, `max` and `min`.<br/>
 **Note**: The non-number parts will be ignored when doing calculation.<br/>
