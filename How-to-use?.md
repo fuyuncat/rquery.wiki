@@ -58,7 +58,7 @@ File is loaded.
 Query commands for rquery are given with the `-q "<query commands>"` or `--query "<query commands>"` options, which are the only mandatory options in rquery.<br/>
 Multiple query commands are separated by `|`, and there is no sequence requirement between query commands. For example, select can be before or after filter.<br/>
 But if there are multiple identical commands appearing, the content of the latter command will replace the content of the former.<br/>
-For example: `rq -q "s @1, @2 | s @1" myfile`, will only output @2 content.<br/>
+For example: `rq -q "s @1, @2 | s @1" myfile`, will only output `@2` content.<br/>
 **Note**: To make sure we can get the accurate result as expected, we will use the first matched row by default to detect the data type of each field (column). We currently support four data types: _string_, _long_, _double_ and _date_ . If mixed data type involved in an expression, the most compatible data type will be adopted. The compatibilities of different data types are listed below,<br/>
 
 <html>
