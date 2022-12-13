@@ -1325,13 +1325,66 @@ $ rq -q "s countword('Long long ago, a little girl (whose name is Lily) lived in
 
 ##### getword
 **Syntax**: getword(string sentence, long wordseq[, string quoters])
-`countword` returns the specific sequence word in a sentence, if quoters (can be multiple pairs) are provided, the content between the quoters will be counted as one word. The sequence starts from 1.<br/>
+`getword` returns the specific sequence word in a sentence, if quoters (can be multiple pairs) are provided, the content between the quoters will be counted as one word. The sequence starts from 1.<br/>
 
 **Example**<br/>
 
 ```
 $ rq -q "s getword('Long long ago, a little girl (whose name is Lily) lived in a small village.', 7, '()')" " "
 (whose name is Lily)
+```
+
+-----------
+
+##### getpart
+**Syntax**: getpart(string str, string delimiter, long partseq[, string quoters])
+`getpart` returns the specific sequence part of a string split by a delimiter, if quoters (can be multiple pairs) are provided, the delimiters between the quoters will be skipped. The sequence starts from 1.<br/>
+
+**Example**<br/>
+
+```
+$ rq -q "s getpart('11:22:33:44:55:66:77:88', ':', 6)" " "
+66
+```
+
+-----------
+
+##### getparts
+**Syntax**: getparts(string str, string delimiter, long startseq[, long endseq][, long step][, string quoters])
+`getparts` returns a serial of parts of a string split by a delimiter. The returned result will be concatenated by the delimiter. If quoters (can be multiple pairs) are provided, the delimiters between the quoters will be skipped. If no endseq is provided, it will return all parts until the last part. Negative numbers stand for the sequence number counting from the last part. The step indicates it will concatenate every N parts, the default value is 1. The first sequence is 1.<br/>
+
+**Example**<br/>
+
+```
+$ rq -q "s getparts('11:22:33:44:55:66:77:88', ':', -1, 1, 2)" " "
+88:66:44:22
+```
+
+-----------
+
+##### countpart
+**Syntax**: countpart(string str, string delimiter,[, string quoters])
+`countpart` returns the number of parts in a string split by a delimiter. If quoters (can be multiple pairs) are provided, the delimiters between the quoters will be skipped.<br/>
+
+**Example**<br/>
+
+```
+$ rq -q "s countpart('11:22:33:44:55:66:77:88', ':')" " "
+8
+```
+
+-----------
+
+##### calparts
+**Syntax**: calparts(string str, string delimiter, string aggregate_operator, long startseq[, long endseq][, long step][, string quoters])
+`calparts` calculates an aggregation operator on a serial of parts of a string split by a delimiter. If quoters (can be multiple pairs) are provided, the delimiters between the quoters will be skipped. If no endseq is provided, it will return all parts until the last part. Negative numbers stand for the sequence number counting from the last part. The step indicates it will calculate every N parts, the default value is 1. The first sequence is 1.<br/>
+**Note**: the valid aggregation operators are `sum`, `count`, `uniquecount`, `average`, `max` and `min`.
+
+**Example**<br/>
+
+```
+$ rq -q "s calparts('11:22:33:44:55:66:77:88', ':', 'average', 1, 6)" " "
+38.5
 ```
 
 -----------
