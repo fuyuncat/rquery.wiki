@@ -1378,7 +1378,8 @@ $ rq -q "s countpart('11:22:33:44:55:66:77:88', ':')" " "
 ##### calparts
 **Syntax**: calparts(string str, string delimiter, string aggregate_operator, long startseq[, long endseq][, long step][, string quoters])
 `calparts` calculates an aggregation operator on a serial of parts of a string split by a delimiter. If quoters (can be multiple pairs) are provided, the delimiters between the quoters will be skipped. If no endseq is provided, it will return all parts until the last part. Negative numbers stand for the sequence number counting from the last part. The step indicates it will calculate every N parts, the default value is 1. The first sequence is 1.<br/>
-**Note**: the valid aggregation operators are `sum`, `count`, `uniquecount`, `average`, `max` and `min`.
+**Note**: The valid aggregation operators are `sum`, `count`, `uniquecount`, `average`, `max` and `min`.<br/>
+**Note**: The non-number parts will be ignored when doing calculation.<br/>
 
 **Example**<br/>
 
