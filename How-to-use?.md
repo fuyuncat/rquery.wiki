@@ -1271,6 +1271,71 @@ $ rq -q "s regget('11.0.asf.12.12.18.12','(\d+)\.(\d+)',-1,2)" " "
 
 -----------
 
+##### comparestr
+**Syntax**: comparestr(string str1, string str2)
+`comparestr` compares two strings, case sensitive, returns a positive number if str1 is greater than st2, returns a negative number if str1 is less than str2, return 0 if they are equal. <br/>
+
+**Example**<br/>
+
+```
+$ rq -q "s comparestr('aBc','abc')" " "
+-8192
+```
+
+-----------
+
+##### nocaseComparestr
+**Syntax**: nocaseComparestr(string str1, string str2)
+`nocaseComparestr` compares two strings, case insensitive, returns a positive number if str1 is greater than st2, returns a negative number if str1 is less than str2, return 0 if they are equal. <br/>
+
+**Example**<br/>
+
+```
+$ rq -q "s nocaseComparestr('aBc','abc')" " "
+0
+```
+
+-----------
+
+##### comparestr
+**Syntax**: comparestr(string str1, string str2)
+`comparestr` compares two strings, case sensitive, returns a positive number if str1 is greater than st2, returns a negative number if str1 is less than str2, return 0 if they are equal. <br/>
+
+**Example**<br/>
+
+```
+$ rq -q "s comparestr('aBc','abc')" " "
+-8192
+```
+
+-----------
+
+##### countword
+**Syntax**: countword(string sentence[, string quoters])
+`countword` counts the number of words in a sentence, if quoters (can be multiple pairs) are provided, the content between the quoters will be counted as one word. <br/>
+
+**Example**<br/>
+
+```
+$ rq -q "s countword('Long long ago, a little girl (whose name is Lily) lived in a small village.', '()')" " "
+12
+```
+
+-----------
+
+##### getword
+**Syntax**: getword(string sentence, long wordseq[, string quoters])
+`countword` returns the specific sequence word in a sentence, if quoters (can be multiple pairs) are provided, the content between the quoters will be counted as one word. The sequence starts from 1.<br/>
+
+**Example**<br/>
+
+```
+$ rq -q "s getword('Long long ago, a little girl (whose name is Lily) lived in a small village.', 7, '()')" " "
+(whose name is Lily)
+```
+
+-----------
+
 
 This document is not completed yet, we are adding more content.
 
