@@ -1,6 +1,6 @@
 # Index
 
-* [1. Home](1.-Home)
+* [1. Home](Home)
 * [2. Download & Install](2.-Download-&-Install)
 * [3. How to use?](3.-How-to-use%3F)
 * [4. Query Command Options](4.-Query-Command-Options)
