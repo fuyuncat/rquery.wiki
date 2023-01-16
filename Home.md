@@ -7,6 +7,7 @@
 * [5. Runtime Options](5.-Runtime-Options)
 * [6. Variables](6.-Variables)
 * [7. Functions](7.-Functions)
+* [8. Examples](8.-Examples)
 
 # Introduction
 RQuery (A.K.A. rq) is a command line based text search tool to search text block/files/folders using regular/delimiter/wildcard expression pattern, and then filter, format, aggregate calculate, sort the matched result. One command can do what grep/xgrep/sort/uniq/awk/wc/sed/cut/tr can do and more. <br/>
